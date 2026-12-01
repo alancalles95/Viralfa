@@ -211,7 +211,11 @@ h1 .l2{color:var(--lima);display:block}h1 .l3{display:block;color:transparent;-w
 #cotizar[data-paso="6"] .ticket .total{display:flex}
 #cotizar:not([data-paso="6"]) .detalle,#cotizar:not([data-paso="6"]) #aviso{display:none}
 body[data-paso="6"] .barra-total{display:none!important}
-.cards-color{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.cards-color{grid-template-columns:repeat(4,1fr)}
+@media(max-width:560px){.cards-color{grid-template-columns:repeat(2,1fr)}}
+#cotizar .cards-color label{display:flex;align-items:center;justify-content:center;min-height:84px}
+.cards-color strong{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.95rem;line-height:1.2;text-align:center}
+.cards-color .sw{margin:0;width:22px;height:22px;vertical-align:baseline}
 #cotizar .cards-color label,#cotizar .cards-color label:has(input:checked){padding:12px 8px;text-align:center}
 #cotizar .cards-color label:has(input:checked){padding:11px 7px}
 .cards-color label:after{display:none}
@@ -361,7 +365,8 @@ footer{padding:36px 0 110px;border-top:1px solid var(--line);color:var(--muted);
  .envChoices{grid-template-columns:1fr;gap:8px}
  #cotizar .envChoices label{display:grid;grid-template-columns:52px 1fr;column-gap:12px;align-items:center;padding:12px 34px 12px 12px}
  #cotizar .envChoices label:has(input:checked){padding:11px 33px 11px 11px}
- .envChoices .paq{grid-row:span 2;margin:0}
+ .envChoices .paq{grid-row:span 3;margin:0}
+ #cotizar .envChoices .ahorro{grid-column:2;justify-self:start}
  .envChoices input{top:50%!important;transform:translateY(-50%)}
  .ctas .btn{flex:1 1 100%}
 }
