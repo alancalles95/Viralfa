@@ -665,6 +665,7 @@ let colores={"negro":"Negro","plateado":"Plateado","dorado":"Dorado"};
 function produccion(p) {
  const motivos=[];
  if(p.caja==="displayImpresa") motivos.push("display impreso ×12");
+ if(p.caja==="cartonImpresa") motivos.push("caja corrugada impresa");
  if(p.envase==="bobina") motivos.push("envoltorio impreso directamente");
  const dias=motivos.length?30:15;
  return {dias,motivo:motivos.length?motivos.join(" y "):"envoltorio liso con etiqueta impresa"};
@@ -689,7 +690,7 @@ async function cargarCatalogo(){
  const id=$("sabor").value,g=$("gramos").value;$("continuar").disabled=true;
  try{
   const resp=await fetch(servicio+"/api/catalogo",{credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(12000)});
-  if(!resp.ok)throw Error();const d=await resp.json();catalogo=d.productos;minimoBobina=d.minKg;if(d.cajas&&typeof d.cajas==="object"&&Object.keys(d.cajas).length){const prevC=$("caja").value;cajas=d.cajas;$("caja").replaceChildren();sel("caja",cajas);if(cajas[prevC])$("caja").value=prevC}if(d.colores&&typeof d.colores==="object"&&Object.keys(d.colores).length){const prev=$("color").value;colores=d.colores;$("color").replaceChildren();sel("color",colores);if(colores[prev])$("color").value=prev}
+  if(!resp.ok)throw Error();const d=await resp.json();catalogo=d.productos;minimoBobina=d.minKg;if(d.cajas&&typeof d.cajas==="object"&&Object.keys(d.cajas).length){const prevC=$("caja").value;cajas={...d.cajas};delete cajas.cartonCinta;$("caja").replaceChildren();sel("caja",cajas);if(cajas[prevC])$("caja").value=prevC}if(d.colores&&typeof d.colores==="object"&&Object.keys(d.colores).length){const prev=$("color").value;colores=d.colores;$("color").replaceChildren();sel("color",colores);if(colores[prev])$("color").value=prev}
   $("sabor").replaceChildren();catalogo.forEach(x=>$("sabor").add(new Option(x.nombre,x.id)));
   if(catalogo.some(x=>x.id===id))$("sabor").value=id;llenarPesos(g);
   $("notaCatalogo").textContent=catalogo.length?"":"Por el momento no hay variedades publicadas. Escribinos por WhatsApp para consultar.";$("reintentar").hidden=true;
@@ -722,7 +723,7 @@ async function refrescar(){
  $("lineas").replaceChildren();$("waError").hidden=true;
  const valido=$("unidades").validity.valid&&p.gramos>0&&!!p.sabor,esc=escalas.filter(x=>x<=p.unidades).at(-1),cap=p.caja==="ninguna"?0:p.caja.startsWith("display")?12:18;
  $("escala").textContent=valido?"Escala desde "+num(esc)+" unidades.":"Ingresá una cantidad entera entre 500 y 1.000.000.";
- const detalleCaja=p.caja==="displayImpresa"?"El display ×12 siempre se imprime con tu marca.":p.caja==="ninguna"?"":p.caja==="cartonCinta"?"Cada caja va cerrada con cinta impresa con tu marca.":"La caja corrugada ×18 lleva 15 días; si elegís bobina impresa, el pedido pasa a 30.";
+ const detalleCaja=p.caja==="displayImpresa"?"El display ×12 siempre se imprime con tu marca.":p.caja==="cartonImpresa"?"La caja impresa con tu marca lleva 30 días de producción.":p.caja==="ninguna"?"":p.caja==="cartonCinta"?"Cada caja va cerrada con cinta impresa con tu marca.":"La caja corrugada ×18 lleva 15 días; si elegís bobina impresa, el pedido pasa a 30.";
  $("cantidadCajas").textContent=valido&&cap?num(Math.ceil(p.unidades/cap))+" cajas para este pedido. "+detalleCaja:"";
  document.querySelectorAll("[data-q]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.q)===p.unidades));
  $("descripcion").textContent=valido?resumen(p):"Elegí una cantidad válida.";$("total").textContent=valido?"Calculando…":"—";$("aviso").textContent="";$("continuar").disabled=!valido;
@@ -754,7 +755,7 @@ function armarHoja(c,p,d){
  const tz={timeZone:"America/Argentina/Buenos_Aires"},f0=new Date(d.fecha||Date.now());
  const fecha=f0.toLocaleDateString("es-AR",{...tz,day:"numeric",month:"long",year:"numeric"});
  const vence=new Date(f0.getTime()+VF_VALIDEZ_DIAS*864e5).toLocaleDateString("es-AR",{...tz,day:"numeric",month:"long"});
- const dias=r.produccion?.dias??produccion(p).dias,motivo=r.produccion?.motivo??produccion(p).motivo;
+ const loc=produccion(p),dias=Math.max(r.produccion?.dias||0,loc.dias),motivo=loc.dias>=(r.produccion?.dias||0)?loc.motivo:r.produccion.motivo;
  const nombre=pr.nombre||"Alfajor premium",gramos=pr.gramos||p.gramos,bob=p.envase==="bobina";
  const sab=/dulce de leche/i.test(nombre)?"DULCE DE LECHE":((/relleno (?:de )?(.+)$/i.exec(nombre)||[,"dulce de leche"])[1]).slice(0,24).toUpperCase();
  const colorTxt=p.color?(colores[p.color]||p.color).toLowerCase():"";
@@ -858,7 +859,7 @@ $("datos").onsubmit=async e=>{
  $("waError").href="https://wa.me/542926468237?text="+encodeURIComponent(["Hola, quiero cotizar "+resumen(p),artes[p.arte],"Producción estimada: "+produccion(p).dias+" días desde diseños finales aprobados. Envío según destino.",c.nombre+" · "+c.marca+" · "+c.localidad,c.tel,c.email,c.nota].filter(Boolean).join("\n"));
  if(!ultimo){await refrescar();if(!ultimo){$("mensaje").textContent="El envío web está pendiente. Podés enviar la consulta por WhatsApp.";$("waError").hidden=false;return}}
  enviando=true;$("enviar").disabled=true;$("elecciones").inert=true;$("mensaje").textContent="Enviando…";
- try{const d=await api("consulta",{pedido:p,contacto:c,clave:token,version:ultimo.version,saldoVisto:ultimo.bobina?.saldo??null,sitio:datos.sitio});confirmado=d;armarHoja(c,p,d);$("contacto").hidden=true;$("continuar").hidden=true;$("ok").hidden=false;$("referencia").textContent=d.id+" · Producción estimada: "+d.precio.produccion.dias+" días desde la aprobación de los diseños finales. Te contactaremos para coordinar el envío.";$("ok").focus();$("ok").scrollIntoView({block:"center"});}
+ try{const d=await api("consulta",{pedido:p,contacto:c,clave:token,version:ultimo.version,saldoVisto:ultimo.bobina?.saldo??null,sitio:datos.sitio});confirmado=d;armarHoja(c,p,d);$("contacto").hidden=true;$("continuar").hidden=true;$("ok").hidden=false;$("referencia").textContent=d.id+" · Producción estimada: "+Math.max(d.precio.produccion?.dias||0,produccion(p).dias)+" días desde la aprobación de los diseños finales. Te contactaremos para coordinar el envío.";$("ok").focus();$("ok").scrollIntoView({block:"center"});}
  catch(err){$("mensaje").textContent=err.status?err.message:"No pudimos confirmar la recepción. Podés reintentar o enviar los datos por WhatsApp.";$("waError").hidden=!!err.status;if(err.status===409){await refrescar();$("total").scrollIntoView({block:"center"});}}
  finally{enviando=false;$("enviar").disabled=false;$("elecciones").inert=!!confirmado;}
 };
@@ -1002,7 +1003,7 @@ function vfEnvase(env, color, uid, o){
  const g=id=>document.getElementById(id),cot=g("cotizar"),wiz=g("elecciones");
  const pasos=[...wiz.querySelectorAll(".wp")],chips=[...g("wizPasos").querySelectorAll("li")];
  let paso=1,maxPaso=1;
- const info={caja:{ninguna:"Solo los alfajores envasados.",displayImpresa:"Exhibidor de mostrador con tu marca. Producción en 30 días.",cartonLisa:"Caja de cartón lisa para transporte y stock.",cartonImpresa:"Caja de cartón con tu marca impresa.",cartonCinta:"Caja de cartón cerrada con cinta impresa con tu marca."},
+ const info={caja:{ninguna:"Solo los alfajores envasados.",displayImpresa:"Exhibidor de mostrador con tu marca. Producción en 30 días.",cartonLisa:"Caja de cartón lisa para transporte y stock.",cartonImpresa:"Caja de cartón con tu marca impresa. Producción en 30 días.",cartonCinta:"Caja de cartón cerrada con cinta impresa con tu marca."},
   arte:{necesito:"Lo diseñamos con vos. Pago único en el primer pedido.",propio:"Nos mandás tu archivo listo, según el plano.",reposicion:"Repetís un pedido con el mismo diseño."}};
  const swc={negro:"sw-negro",dorado:"sw-dorado",plateado:"sw-plateado",aluminio:"sw-aluminio"};
  const prod=id=>(catalogo||[]).find(x=>x.id===id);
