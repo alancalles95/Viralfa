@@ -289,8 +289,8 @@ legend+*{clear:both}
 
 /* respaldo */
 .resp{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.resp-img{margin-top:44px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
-.resp-img img{width:100%;aspect-ratio:21/8;object-fit:cover;background:#1d1d1d}
+.resp-img{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.resp-img img{width:100%;aspect-ratio:3/2;object-fit:cover;background:#1d1d1d;border-radius:10px;border:1px solid var(--line)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 22px}
 .stat b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:2.3rem;line-height:1;color:var(--lima);margin-bottom:10px}
@@ -352,7 +352,7 @@ footer{padding:36px 0 110px;border-top:1px solid var(--line);color:var(--muted);
  .barra-total:not([hidden]){display:flex;align-items:center;justify-content:space-between;position:fixed;left:0;right:0;bottom:0;z-index:61;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--lima);color:#0b0b0b;text-decoration:none;box-shadow:0 -8px 24px rgba(0,0,0,.25)}
  .barra-total span{font-size:.85rem;font-weight:600;display:flex;flex-direction:column;line-height:1.25}.barra-total em{font-style:normal;font-size:.75rem;opacity:.7}
  .barra-total strong{font-size:1.4rem;letter-spacing:-.03em}
- .resp-img img{aspect-ratio:16/9}
+ .resp-img img{aspect-ratio:4/5}
  .chips{gap:16px 22px}
 }
 @media(max-width:520px){
@@ -608,7 +608,7 @@ body.hoja-lista #hoja{display:block!important}
  <p class="eyebrow">Respaldo de fábrica</p>
  <h2>Fábrica de<br>marcas.</h2>
  <p class="lead" style="margin-top:18px">Producimos en planta propia, habilitada y con capacidad para acompañarte desde tu primera corrida de 500 unidades hasta producción recurrente. Vos ponés la marca. Nosotros, la fábrica.</p>
- <div class="resp-img"><img src="img/fabrica.webp" alt="Línea de bañado de chocolate de alfajores" width="1160" height="724" loading="lazy" decoding="async"></div>
+ <div class="resp-img"><img src="img/fabrica.webp" alt="Alfajores negros pasando por la bañadora de chocolate en nuestra planta" width="960" height="640" loading="lazy" decoding="async"><img src="img/banado-blanco.webp" alt="Alfajor pasando por el baño de chocolate blanco en nuestra planta" width="960" height="640" loading="lazy" decoding="async"></div>
  <div class="stats">
   <div class="stat"><b>Premiados</b><h3>Calidad premium</h3><p>Nuestros alfajores fueron premiados en el Mundial del Alfajor.</p></div>
   <div class="stat"><b>RNE</b><h3>Planta habilitada</h3><p>Cada unidad sale rotulada con lote, fecha de elaboración y vencimiento.</p></div>
@@ -810,7 +810,7 @@ function armarHoja(c,p,d){
  </div>
  <div class="h-incluye"><h2>Tu pedido incluye</h2><ul>${incluye.map(t=>`<li>${check}<span>${e(t)}</span></li>`).join("")}</ul></div>
  <div class="h-porque">
-  <img src="img/hero.webp" alt="" width="1600" height="900" style="object-position:28% 50%">
+  <img src="img/fabrica.webp" alt="" width="960" height="640">
   <div><h2>Por qué VIRALFA</h2><ul>
    <li><b>Premiados en el Mundial del Alfajor.</b> Receta premium, probada y reconocida.</li>
    <li><b>Planta habilitada con RNE.</b> Elaboración en planta registrada, lista para tu marca.</li>
