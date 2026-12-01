@@ -126,6 +126,7 @@ h1 .l2{color:var(--lima);display:block}h1 .l3{display:block;color:transparent;-w
 #vizCotizar{margin-top:16px}
 .mini{margin:14px 0 4px;border-radius:10px;background:radial-gradient(circle at 50% 38%,#2e2e2b,#101010 78%);padding:10px 14px 8px;text-align:center}
 .mini svg{display:block;width:100%;max-width:320px;height:auto;margin:auto}
+.mini img{display:block;width:100%;max-width:420px;height:auto;margin:auto;border-radius:6px}
 #cotizar .mini small{color:#a1a198;margin:2px 0 0;font-size:.74rem}
 /* cotizador paso a paso */
 .wiz{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:0 clamp(16px,3vw,32px) 24px;min-width:0}
@@ -1000,7 +1001,7 @@ function vfEnvase(env, color, uid, o){
  armarChips();new MutationObserver(()=>{armarChips();pintar()}).observe(selColor,{childList:true});
  pintar();
  const mini=document.getElementById("miniPaq"),form=document.getElementById("elecciones");
- const pintarMini=()=>{const e=(document.querySelector("[name=envase]:checked")||{}).value||"redonda";mini.innerHTML=vfEnvase(e,document.getElementById("color").value||"negro","mini")};
+ const pintarMini=()=>{const e=(document.querySelector("[name=envase]:checked")||{}).value||"redonda";mini.innerHTML=e==="bobina"?'<img src="img/packaging.webp?v=2" alt="Ejemplo de alfajor con envoltorio impreso full color" width="1200" height="800">':vfEnvase(e,document.getElementById("color").value||"negro","mini")};
  form.addEventListener("input",pintarMini);form.addEventListener("change",pintarMini);pintarMini();
 })();
 /* Cotizador paso a paso con precio por alfajor en vivo */
