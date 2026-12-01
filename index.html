@@ -459,7 +459,7 @@ footer{padding:36px 0 110px;border-top:1px solid var(--line);color:var(--muted);
     <p id="tipoEnvase" class="ayudaEnvase"></p>
     <div class="wp-nav"><button type="button" class="btn borde" data-ant>← Atrás</button><button type="button" class="btn negro" data-sig>Siguiente: las cajas →</button></div></section>
 
-   <section class="wp" data-paso="4" hidden><h3><span>4</span>¿Querés cajas?</h3><p class="wp-ayuda">Opcional. Para exhibir en mostrador o para transporte y stock.</p>
+   <section class="wp" data-paso="4" hidden><h3><span>4</span><b id="cajaTitulo" style="font-weight:inherit">¿Querés cajas?</b></h3><p class="wp-ayuda" id="cajaAyuda">Opcional. Para exhibir en mostrador o para transporte y stock.</p>
     <div class="cards" id="cardsCaja" role="radiogroup" aria-label="Cajas"></div>
     <div class="sel-oculto" aria-hidden="true"><select id="caja" tabindex="-1"></select></div><small id="cantidadCajas"></small>
     <div class="wp-nav"><button type="button" class="btn borde" data-ant>← Atrás</button><button type="button" class="btn negro" data-sig>Siguiente: el diseño →</button></div></section>
@@ -572,7 +572,7 @@ footer{padding:36px 0 110px;border-top:1px solid var(--line);color:var(--muted);
 
 <script>
 const envases={"redonda":"Etiqueta redonda Ø 6 cm","rectangular":"Etiqueta rectangular 5 × 12 cm","bobina":"Envoltorio impreso full color"};
-const cajas={"ninguna":"Sin caja de presentación","displayImpresa":"Display ×12 · impreso","cartonLisa":"Corrugado ×18 · liso","cartonImpresa":"Corrugado ×18 · impreso"};
+let cajas={"ninguna":"Sin caja de presentación","displayImpresa":"Display ×12 · impreso","cartonLisa":"Corrugado ×18 · liso","cartonImpresa":"Corrugado ×18 · impreso"};
 const artes={"necesito":"Primer pedido · necesito diseño","propio":"Primer pedido · envío mi diseño","reposicion":"Reposición con el mismo diseño"};
 const escalas=[500,1000,2000,3000];
 let colores={"negro":"Negro","plateado":"Plateado","dorado":"Dorado"};
@@ -603,7 +603,7 @@ async function cargarCatalogo(){
  const id=$("sabor").value,g=$("gramos").value;$("continuar").disabled=true;
  try{
   const resp=await fetch(servicio+"/api/catalogo",{credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(12000)});
-  if(!resp.ok)throw Error();const d=await resp.json();catalogo=d.productos;minimoBobina=d.minKg;if(d.colores&&typeof d.colores==="object"&&Object.keys(d.colores).length){const prev=$("color").value;colores=d.colores;$("color").replaceChildren();sel("color",colores);if(colores[prev])$("color").value=prev}
+  if(!resp.ok)throw Error();const d=await resp.json();catalogo=d.productos;minimoBobina=d.minKg;if(d.cajas&&typeof d.cajas==="object"&&Object.keys(d.cajas).length){const prevC=$("caja").value;cajas=d.cajas;$("caja").replaceChildren();sel("caja",cajas);if(cajas[prevC])$("caja").value=prevC}if(d.colores&&typeof d.colores==="object"&&Object.keys(d.colores).length){const prev=$("color").value;colores=d.colores;$("color").replaceChildren();sel("color",colores);if(colores[prev])$("color").value=prev}
   $("sabor").replaceChildren();catalogo.forEach(x=>$("sabor").add(new Option(x.nombre,x.id)));
   if(catalogo.some(x=>x.id===id))$("sabor").value=id;llenarPesos(g);
   $("notaCatalogo").textContent=catalogo.length?"":"Por el momento no hay variedades publicadas. Escribinos por WhatsApp para consultar.";$("reintentar").hidden=true;
@@ -636,7 +636,7 @@ async function refrescar(){
  $("lineas").replaceChildren();$("waError").hidden=true;
  const valido=$("unidades").validity.valid&&p.gramos>0&&!!p.sabor,esc=escalas.filter(x=>x<=p.unidades).at(-1),cap=p.caja==="ninguna"?0:p.caja.startsWith("display")?12:18;
  $("escala").textContent=valido?"Escala desde "+num(esc)+" unidades.":"Ingresá una cantidad entera entre 500 y 1.000.000.";
- const detalleCaja=p.caja==="displayImpresa"?"El display ×12 siempre se imprime con tu marca.":p.caja==="ninguna"?"":"La caja corrugada ×18 lleva 15 días; si elegís bobina impresa, el pedido pasa a 30.";
+ const detalleCaja=p.caja==="displayImpresa"?"El display ×12 siempre se imprime con tu marca.":p.caja==="ninguna"?"":p.caja==="cartonCinta"?"Cada caja va cerrada con cinta impresa con tu marca.":"La caja corrugada ×18 lleva 15 días; si elegís bobina impresa, el pedido pasa a 30.";
  $("cantidadCajas").textContent=valido&&cap?num(Math.ceil(p.unidades/cap))+" cajas para este pedido. "+detalleCaja:"";
  document.querySelectorAll("[data-q]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.q)===p.unidades));
  $("descripcion").textContent=valido?resumen(p):"Elegí una cantidad válida.";$("total").textContent=valido?"Calculando…":"—";$("aviso").textContent="";$("continuar").disabled=!valido;
@@ -761,7 +761,7 @@ function vfPaquete(env, color, uid){
  const g=id=>document.getElementById(id),cot=g("cotizar"),wiz=g("elecciones");
  const pasos=[...wiz.querySelectorAll(".wp")],chips=[...g("wizPasos").querySelectorAll("li")];
  let paso=1,maxPaso=1;
- const info={caja:{ninguna:"Solo los alfajores envasados.",displayImpresa:"Exhibidor de mostrador con tu marca. Producción en 30 días.",cartonLisa:"Caja de cartón lisa para transporte y stock.",cartonImpresa:"Caja de cartón con tu marca impresa."},
+ const info={caja:{ninguna:"Solo los alfajores envasados.",displayImpresa:"Exhibidor de mostrador con tu marca. Producción en 30 días.",cartonLisa:"Caja de cartón lisa para transporte y stock.",cartonImpresa:"Caja de cartón con tu marca impresa.",cartonCinta:"Caja de cartón cerrada con cinta impresa con tu marca."},
   arte:{necesito:"Lo diseñamos con vos. Pago único en el primer pedido.",propio:"Nos mandás tu archivo listo, según el plano.",reposicion:"Repetís un pedido con el mismo diseño."}};
  const swc={negro:"sw-negro",dorado:"sw-dorado",plateado:"sw-plateado",aluminio:"sw-aluminio"};
  const prod=id=>(catalogo||[]).find(x=>x.id===id);
@@ -780,6 +780,8 @@ function vfPaquete(env, color, uid){
   new MutationObserver(render).observe(s,{childList:true});render();
   return ()=>c.querySelectorAll("input").forEach(i=>i.checked=i.value===s.value);
  }
+ const cajaObligatoria=()=>{const sin=[...g("caja").options].some(o=>o.value==="ninguna");g("cajaTitulo").textContent=sin?"¿Querés cajas?":"Elegí la caja";g("cajaAyuda").textContent=sin?"Opcional. Para exhibir en mostrador o para transporte y stock.":"Todos los pedidos se entregan en caja. La corrugada ×18 lisa es la básica; podés sumarle tu marca."};
+ new MutationObserver(cajaObligatoria).observe(g("caja"),{childList:true});cajaObligatoria();
  const sincros=["sabor:cardsSabor","gramos:cardsGramos","color:cardsColor","caja:cardsCaja","arte:cardsArte"].map(x=>tarjetas(...x.split(":")));
  const sincronizar=()=>sincros.forEach(f=>f());
  wiz.addEventListener("input",sincronizar);wiz.addEventListener("change",sincronizar);
@@ -864,7 +866,7 @@ function vfPaquete(env, color, uid){
   const p=getP();if(!p.sabor||!p.gramos)return;
   const k=p.sabor+"|"+p.gramos;ahorroPedido=true;
   if(!(k in ahorros)){ahorros[k]=null;
-   try{const base={unidades:RINDE_BOBINA,sabor:p.sabor,gramos:p.gramos,caja:"ninguna",arte:"propio"};
+   try{const base={unidades:RINDE_BOBINA,sabor:p.sabor,gramos:p.gramos,caja:p.caja,arte:"propio"};
     const [b,e1,e2]=await Promise.all([api("cotizar",{...base,envase:"bobina"}),api("cotizar",{...base,envase:"redonda",color:"negro"}),api("cotizar",{...base,envase:"rectangular",color:"negro"})]);
     const rinde=Number(b.bobina&&b.bobina.capacidad)||RINDE_BOBINA;
     if(!b.importes||!e1.importes||!e2.importes)throw 0;
