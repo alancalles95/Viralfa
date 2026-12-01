@@ -399,6 +399,7 @@ body.hoja-lista #hoja{display:block!important}
 #hoja .h-hero{display:grid;grid-template-columns:84mm 1fr;gap:8mm;margin-top:6.5mm;align-items:center}
 #hoja .h-mock{background:#f3f3ec;border-radius:5mm;padding:4mm 5mm 3mm}
 #hoja .h-mock svg{display:block;width:100%;height:58mm;margin:0 auto}
+#hoja .h-mock img{display:block;width:100%;height:58mm;object-fit:cover;border-radius:3mm}
 #hoja .h-mock figcaption{font-size:7.5pt;color:#6b6b63;text-align:center;margin-top:1mm}
 #hoja .h-eti{text-transform:uppercase;letter-spacing:.16em;font-size:8.5pt;font-weight:700}
 #hoja .h-pu{font:400 60pt/.95 "Bebas Neue",Impact,sans-serif;margin:1.5mm 0 1.5mm;letter-spacing:.01em}
@@ -797,7 +798,7 @@ function armarHoja(c,p,d){
   <p class="h-cliente">Preparada para ${e([c.nombre,c.localidad].filter(Boolean).join(" · "))}</p>
  </header>
  <div class="h-hero">
-  <figure class="h-mock">${vfEnvase(p.envase,p.color||"negro","pdf",{marca,gramos,sabor:sab})}<figcaption>Así se vería tu alfajor · simulación ilustrativa</figcaption></figure>
+  <figure class="h-mock">${bob?`<img src="img/packaging.webp" alt="" width="1200" height="800">`:vfEnvase(p.envase,p.color||"negro","pdf",{marca,gramos,sabor:sab})}<figcaption>${bob?"Ejemplo de envoltorio impreso full color · tu diseño va de punta a punta":"Así se vería tu alfajor · simulación ilustrativa"}</figcaption></figure>
   <div class="h-precio">
    <p class="h-eti">Precio final por alfajor</p>
    <p class="h-pu">${i?e($$(unidad)):"A confirmar"}</p>
