@@ -945,27 +945,27 @@ function vfPaquete(env, color, uid, o){
  return s;
 }
 
-/* Fotos reales de envases. [ancho, alto, recuadro de la etiqueta x0, y0, x1, y1] en píxeles de la foto */
-const VF_FOTOS={rectangular:{negro:[620,817,193,236,453,538],plateado:[620,792,187,230,460,542],dorado:[620,731,194,213,455,507],aluminio:[620,756,183,208,465,509]}};
+/* Fotos reales de envases. Rectangular: [ancho, alto, recuadro x0, y0, x1, y1]. Redonda: [ancho, alto, centro x, centro y, radio]. En píxeles de la foto. */
+const VF_FOTOS={redonda:{negro:[620,730,310,358,200],plateado:[620,718,311,358,190],dorado:[620,722,315,358,206],aluminio:[620,712,311,356,202]},rectangular:{negro:[620,817,193,236,453,538],plateado:[620,792,187,230,460,542],dorado:[620,731,194,213,455,507],aluminio:[620,756,183,208,465,509]}};
 /* Envase para mostrar: la foto real si existe; si no, la simulación dibujada. Con o.marca escribe la marca del cliente en la etiqueta. */
 function vfEnvase(env, color, uid, o){
  const f=(VF_FOTOS[env]||{})[color];
  if(!f)return vfPaquete(env,color,uid,o);
  o=o||{};
- const [W,H,x0,y0,x1,y1]=f,esc=t=>String(t).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+ const [W,H]=f,red=env==="redonda",[x0,y0,x1,y1]=red?[f[2]-f[4]*.7,f[3]-f[4]*.72,f[2]+f[4]*.7,f[3]+f[4]*.78]:f.slice(2),esc=t=>String(t).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
  let s=`<svg viewBox="${-W*.08} ${-H*.03} ${W*1.16} ${H*1.11}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alfajor envasado con etiqueta ${env} sobre envoltorio ${color}">
  <defs><filter id="vfs${uid}" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="${W*.025}"/></filter></defs>
  <ellipse cx="${W/2}" cy="${H*1.02}" rx="${W*.44}" ry="${H*.028}" fill="#000" opacity=".5" filter="url(#vfs${uid})"/>
- <image href="img/env/rect-${color}.webp" width="${W}" height="${H}"/>`;
+ <image href="img/env/${red?"red":"rect"}-${color}.webp" width="${W}" height="${H}"/>`;
  if(o.marca){
   const fw=x1-x0,fh=y1-y0,cx=(x0+x1)/2,m=esc(o.marca.trim().toUpperCase()).slice(0,60),ws=m.split(/\s+/);
   let l=[m];
   if(ws.length>1){let best=1,dif=1e9;for(let k=1;k<ws.length;k++){const a=ws.slice(0,k).join(" ").length,b=ws.slice(k).join(" ").length;if(Math.abs(a-b)<dif){dif=Math.abs(a-b);best=k}}l=[ws.slice(0,best).join(" "),ws.slice(best).join(" ")]}
   const largo=t=>t.replace(/&\w+;/g,"x").length,max=Math.max(...l.map(largo));
   const fs=Math.min(fh*.19,fw*.84/(.64*max)),ancho=fw*.84,tl=t=>largo(t)*fs*.64>ancho?` textLength="${ancho}" lengthAdjust="spacingAndGlyphs"`:"";
-  const sab="ALFAJOR DE "+esc(o.sabor||"DULCE DE LECHE"),fs2=Math.min(fh*.074,fw*.88/(.6*largo(sab)));
+  const sab="ALFAJOR DE "+esc(o.sabor||"DULCE DE LECHE"),fs2=red?Math.min(f[4]*.095,f[4]*1.45/(.6*largo(sab))):Math.min(fh*.074,fw*.88/(.6*largo(sab)));
   const yb=y0+fh*(l.length>1?.36:.47);
-  s+=`<rect x="${x0+3}" y="${y0+3}" width="${fw-6}" height="${fh-6}" fill="#f4f4f2"/>`;
+  s+=red?`<circle cx="${f[2]}" cy="${f[3]}" r="${f[4]*.86}" fill="#f4f4f2"/>`:`<rect x="${x0+3}" y="${y0+3}" width="${fw-6}" height="${fh-6}" fill="#f4f4f2"/>`;
   l.forEach((t,k)=>{s+=`<text x="${cx}" y="${yb+k*fs*1.08}" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="700" font-size="${fs}" fill="#111"${tl(t)}>${t}</text>`});
   s+=`<text x="${cx}" y="${y0+fh*.8}" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-size="${fs2}" fill="#222" letter-spacing=".5">${sab}</text>
   <text x="${cx}" y="${y0+fh*.8+fs2*1.35}" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-size="${fs2}" fill="#222">${esc(o.gramos||70)} g</text>`;
