@@ -368,8 +368,93 @@ footer{padding:36px 0 110px;border-top:1px solid var(--line);color:var(--muted);
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee div{animation:none}.btn{transition:none}}
 
 #hoja{display:none}
-@page{size:A4;margin:16mm}
-@media print{#sitio,noscript{display:none!important}#hoja{display:block;color:#171a15;font:11pt/1.36 Arial;background:#fff}#hoja h1{font:700 34pt Arial;letter-spacing:-.05em;margin:0 0 5mm;text-transform:none}#hoja h2{font:700 17pt Arial;margin:5mm 0 1mm;text-transform:none}#hoja .fila{padding:2mm 0;font-size:10.5pt}#hoja p{margin:1.5mm 0}}
+@page{size:A4;margin:0}
+@media print{
+html,body.hoja-lista{background:#fff!important;margin:0!important;padding:0!important}
+body.hoja-lista #sitio,body.hoja-lista noscript{display:none!important}
+body.hoja-lista #hoja{display:block!important}
+}
+#hoja,#hoja *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+#hoja header,#hoja footer{position:static;z-index:auto;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:0;margin:0;font-size:inherit}
+#hoja{font-family:Outfit,Arial,sans-serif;color:#151612;background:#fff;text-transform:none;letter-spacing:normal}
+#hoja .h-pg{position:relative;width:210mm;height:296mm;padding:0 14mm;overflow:hidden;background:#fff;break-after:page;page-break-after:always}
+#hoja .h-pg:last-child{break-after:auto;page-break-after:auto}
+#hoja h1,#hoja h2,#hoja p,#hoja ul,#hoja ol,#hoja figure{margin:0;padding:0}
+#hoja h2{font:400 20pt/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;margin:0 0 3mm;color:#151612;text-transform:uppercase}
+#hoja a{color:inherit}
+#hoja .h-logo{font:400 30pt/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;color:#f3f3ee}
+#hoja .h-logo i,#hoja .h-mini .h-logo i{font-style:normal;color:#c8ff00}
+#hoja .h-banda{margin:0 -14mm;padding:9mm 14mm 7.5mm;background:#0b0b0b;color:#f3f3ee;border-bottom:2.2mm solid #c8ff00}
+#hoja .h-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm}
+#hoja .h-meta{text-align:right;font:400 8.5pt/1.5 Outfit,Arial,sans-serif;color:#a1a198}
+#hoja .h-meta b{display:block;color:#c8ff00;text-transform:uppercase;letter-spacing:.16em;font-size:8pt;margin-bottom:.8mm}
+#hoja .h-meta span{display:block}
+#hoja .h-meta .h-vence{color:#f3f3ee;font-weight:600}
+#hoja .h-para{margin-top:7mm;text-transform:uppercase;letter-spacing:.22em;font-size:8.5pt;color:#a1a198}
+#hoja h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.92;margin:1.5mm 0 2.5mm;color:#fff;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+#hoja .h-lema{color:#c8ff00;font-weight:600;font-size:13pt}
+#hoja .h-sello{display:inline-flex;align-items:center;gap:2mm;margin-top:3.5mm;border:.3mm solid #c8ff00;color:#f3f3ee;border-radius:10mm;padding:1.3mm 3.6mm 1.3mm 2.4mm;font-size:8.5pt;font-weight:600}
+#hoja .h-sello svg{width:4mm;height:4mm;flex:none}
+#hoja .h-cliente{color:#a1a198;font-size:8.5pt;margin-top:3mm}
+#hoja .h-hero{display:grid;grid-template-columns:84mm 1fr;gap:8mm;margin-top:6.5mm;align-items:center}
+#hoja .h-mock{background:#f3f3ec;border-radius:5mm;padding:4mm 5mm 3mm}
+#hoja .h-mock svg{display:block;width:100%;height:auto}
+#hoja .h-mock figcaption{font-size:7.5pt;color:#6b6b63;text-align:center;margin-top:1mm}
+#hoja .h-eti{text-transform:uppercase;letter-spacing:.16em;font-size:8.5pt;font-weight:700}
+#hoja .h-pu{font:400 60pt/.95 "Bebas Neue",Impact,sans-serif;margin:1.5mm 0 1.5mm;letter-spacing:.01em}
+#hoja .h-pu-nota{font-size:9.5pt;line-height:1.4;color:#4a4a44;margin-bottom:3mm}
+#hoja .h-tot{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-top:.3mm solid #d8dccd;padding:2.4mm 0;font-size:9.5pt}
+#hoja .h-tot b{font-size:12.5pt;white-space:nowrap}
+#hoja .h-tot.h-res b{background:linear-gradient(transparent 52%,#c8ff00 52%);padding:0 1mm}
+#hoja .h-plazo{display:inline-block;margin-top:2mm;background:#0b0b0b;color:#f3f3ee;padding:1.8mm 4mm;border-radius:10mm;font-size:9pt}
+#hoja .h-plazo b{color:#c8ff00}
+#hoja .h-incluye{margin-top:7mm}
+#hoja .h-incluye ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2.6mm 7mm}
+#hoja .h-incluye li{display:flex;gap:2.6mm;align-items:flex-start;font-size:10pt;line-height:1.35}
+#hoja .h-incluye svg{flex:none;width:4.8mm;height:4.8mm;margin-top:.1mm}
+#hoja .h-premio{position:absolute;left:14mm;right:14mm;bottom:18mm;display:flex;align-items:center;gap:4.5mm;background:#0b0b0b;color:#f3f3ee;border-radius:4mm;padding:4.5mm 6mm;font-size:10pt;line-height:1.4}
+#hoja .h-premio svg{flex:none;width:11mm;height:11mm}
+#hoja .h-premio b{color:#c8ff00}
+#hoja .h-pie{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;gap:4mm;font-size:7.5pt;color:#8a8a80;border-top:.3mm solid #e2e4da;padding:2.5mm 0 0}
+#hoja .h-pie b{font:400 10pt/1 "Bebas Neue",Impact,sans-serif;color:#151612;letter-spacing:.03em}
+#hoja .h-pie b i{font-style:normal;background:#c8ff00;padding:0 .5mm}
+#hoja .h-mini{margin:0 -14mm 6mm;padding:5.5mm 14mm;background:#0b0b0b;border-bottom:1.6mm solid #c8ff00;display:flex;justify-content:space-between;align-items:center;color:#a1a198;font-size:8.5pt}
+#hoja .h-mini .h-logo{font-size:22pt}
+#hoja .h-det{width:100%;border-collapse:collapse;font-size:9.5pt}
+#hoja .h-det th{text-align:left;text-transform:uppercase;letter-spacing:.12em;font-size:7.5pt;font-weight:700;color:#6b6b63;border-bottom:.4mm solid #151612;padding:0 0 1.8mm}
+#hoja .h-det th+th,#hoja .h-det td+td{text-align:right;padding-left:4mm;white-space:nowrap}
+#hoja .h-det td{padding:2mm 0;border-bottom:.3mm solid #e2e4da;vertical-align:top}
+#hoja .h-det td b{display:block;font-size:10pt;font-weight:600}
+#hoja .h-det td small{display:block;color:#6b6b63;font-size:8pt;margin-top:.5mm}
+#hoja .h-det td:nth-child(2){color:#4a4a44}
+#hoja .h-det td:last-child{font-weight:700}
+#hoja .h-det tfoot td{background:#0b0b0b;color:#f3f3ee;font:400 18pt/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;padding:2.8mm 4mm;border:0}
+#hoja .h-det tfoot td:last-child{color:#c8ff00}
+#hoja .h-det tfoot .h-pago b{display:inline;font-size:inherit;font-weight:700}
+#hoja .h-det tfoot .h-pago td{background:#f3f3ec;color:#151612;font:400 9pt/1.3 Outfit,Arial,sans-serif;padding:2.4mm 4mm;text-align:right}
+#hoja .h-nota{margin-top:3mm;background:#f3f3ec;border-left:1.5mm solid #c8ff00;padding:2.6mm 4mm;font-size:8.8pt;line-height:1.4}
+#hoja .h-ahorro{margin-top:3mm;background:#f3f3ec;border-left:1.5mm solid #c8ff00;padding:2.6mm 4mm;font-size:8.8pt;line-height:1.4}
+#hoja .h-porque{display:grid;grid-template-columns:62mm 1fr;gap:7mm;margin-top:7mm;align-items:center}
+#hoja .h-porque img{display:block;width:100%;height:44mm;object-fit:cover;border-radius:4mm}
+#hoja .h-porque ul{list-style:none}
+#hoja .h-porque li{position:relative;padding-left:5mm;font-size:9.2pt;line-height:1.38;margin-bottom:2mm}
+#hoja .h-porque li::before{content:"";position:absolute;left:0;top:1.3mm;width:2.4mm;height:2.4mm;border-radius:50%;background:#c8ff00;border:.3mm solid #151612}
+#hoja .h-ahorro+h2,#hoja .h-nota+h2,#hoja .h-det+h2{margin-top:6.5mm}
+#hoja .h-pasos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+#hoja .h-pasos li{border-top:.6mm solid #151612;padding-top:2.5mm}
+#hoja .h-pasos span{display:flex;align-items:center;justify-content:center;width:7mm;height:7mm;border-radius:50%;background:#0b0b0b;color:#c8ff00;font:400 12pt/1 "Bebas Neue",Impact,sans-serif;margin-bottom:1.8mm}
+#hoja .h-pasos b{display:block;font-size:10.5pt}
+#hoja .h-pasos p{margin-top:.8mm;font-size:8.3pt;line-height:1.36;color:#4a4a44}
+#hoja .h-cta{margin-top:6mm;background:#0b0b0b;color:#f3f3ee;border-radius:5mm;padding:5mm 6mm 5mm 7mm;display:flex;align-items:center;justify-content:space-between;gap:7mm}
+#hoja .h-cta .h-eti{color:#c8ff00;font-size:8pt}
+#hoja .h-cta .h-cta-tit{font:400 23pt/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.01em;margin:1mm 0 1.2mm;color:#fff}
+#hoja .h-cta p{font-size:9.5pt;line-height:1.4;color:#c9c9c0}
+#hoja .h-cta-txt a{display:inline-block;margin-top:3mm;background:#c8ff00;color:#0b0b0b;font-weight:700;font-size:10.5pt;padding:2.4mm 5mm;border-radius:10mm;text-decoration:none}
+#hoja .h-qr{flex:none;display:block;width:28mm;height:28mm;background:#fff;border-radius:2.5mm;padding:1.5mm}
+#hoja .h-qr svg{display:block;width:100%;height:100%}
+#hoja .h-muestras{margin-top:3.5mm;border:.3mm dashed #b9bdae;border-radius:3mm;padding:3mm 4mm;font-size:9.2pt;line-height:1.4}
+#hoja .h-muestras a{font-weight:700}
+#hoja .h-cond{margin-top:3mm;font-size:7.6pt;line-height:1.45;color:#6b6b63}
 </style>
 </head>
 <body>
@@ -502,7 +587,7 @@ footer{padding:36px 0 110px;border-top:1px solid var(--line);color:var(--muted);
    <button class="btn negro" id="enviar">Enviar a VIRALFA</button> <a id="waError" hidden target="_blank" rel="noopener">Enviar por WhatsApp</a>
   </form></section>
  <section class="bloque" id="ok" hidden tabindex="-1"><div><p class="eyebrow">Solicitud recibida</p><h3>Tu cotización llegó a VIRALFA.</h3><p id="referencia"></p></div>
-  <div><div class="botonera"><button class="btn negro" id="pdf">Guardar PDF</button><button class="btn borde" id="otro">Armar otro pedido</button></div>
+  <div><div class="botonera"><button class="btn negro" id="pdf">Descargar propuesta PDF</button><button class="btn borde" id="otro">Armar otro pedido</button></div>
    <div class="siguiente"><p><b>¿Querés probarlo mientras tanto?</b> Comprá el pack degustación por $20.000. Se descuenta de tu primer pedido.</p><a class="btn negro" href="https://mpago.la/29q1Evu" target="_blank" rel="noopener" data-mp="muestras-ok">Comprar con Mercado Pago</a><p style="margin-top:10px!important;font-size:.88rem">Después <a href="https://wa.me/542926468237?text=Hola%2C%20ya%20pagu%C3%A9%20el%20pack%20degustaci%C3%B3n%20por%20Mercado%20Pago.%20Mi%20nombre%2C%20marca%20y%20direcci%C3%B3n%20para%20el%20env%C3%ADo%3A%20" target="_blank" rel="noopener" data-wa="muestras-ok-pagado">avisanos por WhatsApp</a> con tu dirección para el envío.</p></div>
   </div></section>
 </div></section>
@@ -648,12 +733,120 @@ async function refrescar(){
 escalas.forEach(q=>{const b=texto("button",num(q));b.type="button";b.dataset.q=q;b.onclick=()=>{$("unidades").value=q;refrescar()};$("rapidos").append(b)});
 $("elecciones").oninput=e=>{if(e.target.id==="sabor")llenarPesos($("gramos").value);if(!enviando)refrescar()};
 $("continuar").onclick=()=>{$("contacto").hidden=false;$("datos").elements.nombre.focus();$("contacto").scrollIntoView({block:"start"})};
+/* Propuesta comercial para imprimir o guardar en PDF */
+const VF_VALIDEZ_DIAS=7;
+let qrListo=null;
+function cargarQR(){
+ if(window.qrcode)return Promise.resolve();
+ if(!qrListo)qrListo=new Promise((ok,mal)=>{const s=document.createElement("script");s.src="js/qrcode.js";s.onload=ok;s.onerror=()=>{qrListo=null;mal()};document.head.append(s)});
+ return qrListo;
+}
+function qrSVG(url){
+ const q=qrcode(0,"M");q.addData(url);q.make();const n=q.getModuleCount();let d="";
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;
+ return `<svg viewBox="-2 -2 ${n+4} ${n+4}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#0b0b0b"/></svg>`;
+}
 function armarHoja(c,p,d){
- const h=$("hoja");h.replaceChildren(texto("h1","VIRALFA"),texto("p","Cotización "+d.id+" · "+new Date(d.fecha).toLocaleDateString("es-AR",{timeZone:"America/Argentina/Buenos_Aires"})),texto("h2",c.marca),texto("p",[c.nombre,c.localidad,c.tel,c.email].filter(Boolean).join(" · ")),texto("h2","Presentación cotizada"),texto("p",resumen(p,d.precio.producto)),texto("p",artes[p.arte]));
- if(d.precio.bobina)h.append(texto("p",d.precio.bobina.texto));const ls=document.createElement("div");h.append(ls);lineas(ls,p,d.precio);
- const i=d.precio.importes;h.append(texto("h2","Total sin flete · "+(i?pesos(i.total):"A confirmar")));
- if(i)h.append(texto("p","Anticipo 50 %: "+pesos(i.anticipo)+" · Saldo: "+pesos(i.saldo)));
- h.append(texto("h2","Condiciones comerciales"),texto("p","Precios finales en pesos argentinos, IVA incluido. Flete a cotizar según destino. Anticipo al confirmar el pedido y saldo antes del despacho."),texto("p","Producción estimada: "+d.precio.produccion.dias+" días desde la aprobación de los diseños finales ("+d.precio.produccion.motivo+"). El tiempo de envío se confirma según destino."),texto("p","VIRALFA · WhatsApp 2926 468237 · viralfa.com.ar"));
+ const h=$("hoja"),r=d.precio||{},i=r.importes,u=p.unidades,pr=r.producto||catalogo.find(x=>x.id===p.sabor)||{};
+ const e=t=>String(t??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const $$=v=>{const s=pesos(v);return v%100===0?s.replace(/,00$/,""):s};
+ const tz={timeZone:"America/Argentina/Buenos_Aires"},f0=new Date(d.fecha||Date.now());
+ const fecha=f0.toLocaleDateString("es-AR",{...tz,day:"numeric",month:"long",year:"numeric"});
+ const vence=new Date(f0.getTime()+VF_VALIDEZ_DIAS*864e5).toLocaleDateString("es-AR",{...tz,day:"numeric",month:"long"});
+ const dias=r.produccion?.dias??produccion(p).dias,motivo=r.produccion?.motivo??produccion(p).motivo;
+ const nombre=pr.nombre||"Alfajor premium",gramos=pr.gramos||p.gramos,bob=p.envase==="bobina";
+ const sab=/dulce de leche/i.test(nombre)?"DULCE DE LECHE":((/relleno (?:de )?(.+)$/i.exec(nombre)||[,"dulce de leche"])[1]).slice(0,24).toUpperCase();
+ const colorTxt=p.color?(colores[p.color]||p.color).toLowerCase():"";
+ const bobIni=!!(i&&bob&&(i.material||0)>0),rinde=Number(r.bobina?.capacidad)||30000;
+ const parte=bobIni?Math.round(i.material*Math.min(u,rinde)/rinde):0;
+ const unidad=i?Math.round((i.total-(bobIni?i.material-parte:0))/u):null;
+ const nCajas=r.cantCajas||0,capCaja=r.capacidad||(String(p.caja).startsWith("display")?12:18);
+ const conDiseno=p.arte==="necesito",marca=c.marca||"Tu marca";
+ const largo=marca.length,tam=largo<=9?64:Math.max(30,Math.round(600/largo));
+ const wa="https://wa.me/542926468237?text="+encodeURIComponent("Hola VIRALFA, quiero avanzar con la propuesta "+d.id+" para "+marca+" ("+num(u)+" alfajores).");
+ const envTxt=bob?"Envoltorio impreso full color con tu diseño, de punta a punta":"Envoltorio "+colorTxt+" con tu etiqueta "+(p.envase==="redonda"?"redonda de Ø 6 cm":"rectangular de 5 × 12 cm")+", impresa y pegada";
+ const cajaTxt=!nCajas?"":({cartonLisa:num(nCajas)+" cajas corrugadas ×18 para guardar y despachar",cartonImpresa:num(nCajas)+" cajas corrugadas ×18 impresas con tu marca",cartonCinta:num(nCajas)+" cajas corrugadas ×18 cerradas con cinta con tu marca",displayImpresa:num(nCajas)+" displays ×12 impresos con tu marca, listos para el mostrador"}[p.caja]||num(nCajas)+" × "+(cajas[p.caja]||"caja"));
+ const disTxt={necesito:"Diseño profesional de tu "+(bob?"envoltorio":"etiqueta")+", incluido",propio:"Imprimimos con tu diseño: te pasamos las medidas exactas",reposicion:"Mismo diseño de tu pedido anterior"}[p.arte]||"";
+ const incluye=[num(u)+" alfajores "+nombre.replace(/^alfajor /i,"")+" de "+gramos+" g",envTxt,cajaTxt,disTxt,"Listo en "+dias+" días desde que aprobás el diseño"].filter(Boolean);
+ const filas=[];
+ if(i){
+  filas.push(["Alfajores",nombre+" · "+gramos+" g",num(u)+" × "+$$(i.unidad),$$(i.alfajores)]);
+  if(bob){
+   filas.push(["Envoltorio impreso full color",bobIni?"":"Bobina ya abonada",bobIni?"1 bobina · rinde "+num(rinde):"—",bobIni?$$(i.material):"Abonado"]);
+   filas.push(["Envasado","",num(u)+" × "+$$(Math.round(i.mano/u)),$$(i.mano)]);
+  } else filas.push(["Envoltorio y etiqueta",(colores[p.color]||"")+" · "+envases[p.envase]+" · impresa y pegada",num(u)+" × "+$$(Math.round(i.envase/u)),$$(i.envase)]);
+  if(nCajas)filas.push(["Cajas",cajas[p.caja]||"",num(nCajas)+" × "+$$(i.cajaUnidad),$$(i.cajasTotal)]);
+  if(conDiseno)filas.push(["Diseño de tu "+(bob?"envoltorio":"etiqueta"),"","Una sola vez",$$(i.diseno)]);
+ }
+ filas.push(["Envío","","Según destino","A cotizar"]);
+ const ah=window.vfAhorro&&window.vfAhorro(),ahTxt=ah&&ah.total>0?(bob?"Frente a la etiqueta, el envoltorio impreso te ahorra <b>"+e(new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(ah.total/100))+"</b> cada "+num(ah.rinde)+" alfajores.":"Cuando crezcas: con envoltorio impreso full color ahorrás <b>"+e(new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(ah.total/100))+"</b> cada "+num(ah.rinde)+" alfajores frente a la etiqueta. Pedinos la comparación."):"";
+ const paso2={necesito:"Diseñamos tu "+(bob?"envoltorio":"etiqueta")+" y te la mandamos para aprobar.",propio:"Nos mandás tu diseño y te enviamos la prueba para aprobar.",reposicion:"Confirmamos el diseño de tu pedido anterior."}[p.arte]||"Aprobás el diseño final.";
+ const pasos=[["Confirmás","Abonás el 50 %"+(i?" ("+$$(i.anticipo)+")":"")+" y reservás tu lugar en producción."],["Aprobás",paso2],["Producimos","Tu pedido, listo en "+dias+" días desde la aprobación."],["Recibís","Abonás el saldo"+(i?" ("+$$(i.saldo)+")":"")+" y despachamos a tu destino."]];
+ const incl=["alfajores","envase"].concat(nCajas?["cajas"]:[],conDiseno?["diseño"]:[]);
+ const inclTxt=incl.length>1?incl.slice(0,-1).join(", ")+" y "+incl.at(-1):incl[0];
+ const pie=n=>`<footer class="h-pie"><span><b>VIRAL<i>FA</i></b> · Alfajores premium con tu marca</span><span>viralfa.com.ar · WhatsApp 2926 468237</span><span>Página ${n} de 2</span></footer>`;
+ const check=`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#c8ff00"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#0b0b0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+ h.innerHTML=`
+<section class="h-pg">
+ <header class="h-banda">
+  <div class="h-top"><div class="h-logo">VIRAL<i>FA</i></div><div class="h-meta"><b>Propuesta comercial</b><span>N.º ${e(d.id)}</span><span>${e(fecha)}</span><span class="h-vence">Válida hasta el ${e(vence)}</span></div></div>
+  <p class="h-para">Propuesta para</p>
+  <h1 style="font-size:${tam}pt">${e(marca)}</h1>
+  <p class="h-lema">Tu alfajor premium, con tu marca, listo para vender.</p>
+  <p class="h-sello"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 14.9,8.6 21.5,9.3 16.6,13.8 17.9,20.4 12,17.1 6.1,20.4 7.4,13.8 2.5,9.3 9.1,8.6" fill="#c8ff00"/></svg>Alfajores premiados en el Mundial del Alfajor</p>
+  <p class="h-cliente">Preparada para ${e([c.nombre,c.localidad].filter(Boolean).join(" · "))}</p>
+ </header>
+ <div class="h-hero">
+  <figure class="h-mock">${vfPaquete(p.envase,p.color||"negro","pdf",{marca,gramos,sabor:sab})}<figcaption>Así se vería tu alfajor · simulación ilustrativa</figcaption></figure>
+  <div class="h-precio">
+   <p class="h-eti">Precio final por alfajor</p>
+   <p class="h-pu">${i?e($$(unidad)):"A confirmar"}</p>
+   <p class="h-pu-nota">${i?(bobIni?"Con la bobina prorrateada en "+num(rinde)+" alfajores. ":"")+"Envasado con tu marca"+(nCajas?" y en caja":"")+". Solo se suma el flete.":"Te confirmamos el precio de esta combinación por WhatsApp."}</p>
+   ${i?`<div class="h-tot"><span>${bobIni?"Total de este pedido, con la bobina completa":"Total del pedido · "+num(u)+" alfajores"}</span><b>${e($$(i.total))}</b></div>
+   <div class="h-tot h-res"><span>Reservás tu producción con el 50 %</span><b>${e($$(i.anticipo))}</b></div>`:""}
+   <p class="h-plazo"><b>${dias} días</b> desde que aprobás el diseño</p>
+  </div>
+ </div>
+ <div class="h-incluye"><h2>Tu pedido incluye</h2><ul>${incluye.map(t=>`<li>${check}<span>${e(t)}</span></li>`).join("")}</ul></div>
+ <div class="h-porque">
+  <img src="img/fabrica.webp" alt="" width="1160" height="724">
+  <div><h2>Por qué VIRALFA</h2><ul>
+   <li><b>Premiados en el Mundial del Alfajor.</b> Receta premium, probada y reconocida.</li>
+   <li><b>Planta habilitada con RNE.</b> Elaboración en planta registrada, lista para tu marca.</li>
+   <li><b>Capacidad para crecer con vos.</b> Desde 500 alfajores y con planta para acompañar tu volumen.</li>
+   <li><b>Precio claro.</b> Incluye ${e(inclTxt)}. Solo se suma el flete.</li>
+  </ul></div>
+ </div>
+ ${pie(1)}
+</section>
+<section class="h-pg">
+ <header class="h-mini"><div class="h-logo">VIRAL<i>FA</i></div><span>Propuesta ${e(d.id)} · ${e(marca)}</span></header>
+ <h2>Detalle de la inversión</h2>
+ <table class="h-det"><thead><tr><th>Concepto</th><th>Cantidad</th><th>Importe</th></tr></thead><tbody>
+ ${filas.map(([a,b,q,m])=>`<tr><td><b>${e(a)}</b>${b?`<small>${e(b)}</small>`:""}</td><td>${e(q)}</td><td>${e(m)}</td></tr>`).join("")}
+ </tbody>${i?`<tfoot><tr><td>Total${bobIni?" de este pedido":""}</td><td></td><td>${e($$(i.total))}</td></tr><tr class="h-pago"><td colspan="3">Anticipo 50 % <b>${e($$(i.anticipo))}</b> · Saldo antes del despacho <b>${e($$(i.saldo))}</b></td></tr></tfoot>`:""}</table>
+ ${bobIni?`<p class="h-nota">La bobina se paga una sola vez y rinde para ${num(rinde)} alfajores: los envoltorios que sobran quedan reservados a tu nombre. Por eso tu precio por alfajor es ${e($$(unidad))}.${ahTxt?" "+ahTxt:""}</p>`:""}
+ ${ahTxt&&!bobIni?`<p class="h-ahorro">${ahTxt}</p>`:""}
+ <h2>Cómo seguimos</h2>
+ <ol class="h-pasos">${pasos.map(([t,x],k)=>`<li><span>${k+1}</span><b>${e(t)}</b><p>${e(x)}</p></li>`).join("")}</ol>
+ <div class="h-cta">
+  <div class="h-cta-txt"><p class="h-eti">¿Arrancamos?</p><p class="h-cta-tit">Reservá tu lugar en producción</p><p>Escribinos por WhatsApp con el número de esta propuesta y coordinamos todo.</p><a href="${e(wa)}">WhatsApp 2926 468237 →</a></div>
+  <a class="h-qr" href="${e(wa)}" aria-label="Escribir a VIRALFA por WhatsApp"></a>
+ </div>
+ <p class="h-muestras"><b>¿Querés probarlos antes?</b> Pedí el pack degustación por $20.000 y te lo descontamos de tu primer pedido. <a href="https://mpago.la/29q1Evu">mpago.la/29q1Evu</a></p>
+ <p class="h-cond">Precios finales en pesos argentinos. Incluyen ${e(inclTxt)}; el flete se cotiza según destino. Anticipo del 50 % para reservar la producción y saldo antes del despacho. Producción estimada: ${dias} días desde la aprobación del diseño final. Propuesta válida hasta el ${e(vence)}; después confirmamos los precios vigentes. Imágenes del envase ilustrativas.</p>
+ ${pie(2)}
+</section>`;
+ /* Si algún texto largo no entra en la hoja, achica el contenido de esa página */
+ h.style.cssText="display:block;position:absolute;left:-10000px;top:0";
+ h.querySelectorAll(".h-pg").forEach(pg=>{
+  const flujo=[...pg.children].filter(x=>!/h-(pie|banda|mini)/.test(x.className)),pie=pg.querySelector(".h-pie");
+  for(const z of [1,.95,.9,.85,.8,.75]){flujo.forEach(x=>x.style.zoom=z===1?"":z);if(Math.max(...flujo.map(x=>x.getBoundingClientRect().bottom))<=pie.getBoundingClientRect().top-10)break}
+ });
+ h.style.cssText="";
+ document.body.classList.add("hoja-lista");
+ const qr=h.querySelector(".h-qr");
+ cargarQR().then(()=>{qr.innerHTML=qrSVG(wa)}).catch(()=>{qr.hidden=true});
 }
 $("datos").onsubmit=async e=>{
  e.preventDefault();if(enviando||confirmado)return;
@@ -668,19 +861,35 @@ $("datos").onsubmit=async e=>{
  catch(err){$("mensaje").textContent=err.status?err.message:"No pudimos confirmar la recepción. Podés reintentar o enviar los datos por WhatsApp.";$("waError").hidden=!!err.status;if(err.status===409){await refrescar();$("total").scrollIntoView({block:"center"});}}
  finally{enviando=false;$("enviar").disabled=false;$("elecciones").inert=!!confirmado;}
 };
-$("pdf").onclick=()=>window.print();$("otro").onclick=()=>{location.hash="cotizar";location.reload()};cargarCatalogo();
+$("pdf").onclick=async()=>{
+ const h=$("hoja");
+ try{await Promise.race([cargarQR(),new Promise(ok=>setTimeout(ok,2500))])}catch{}
+ const qr=h.querySelector(".h-qr");if(qr&&!qr.innerHTML&&window.qrcode)qr.innerHTML=qrSVG(qr.href);
+ await Promise.all([...h.querySelectorAll("img")].map(im=>im.decode?im.decode().catch(()=>{}):0));
+ const titulo=document.title,m=confirmado;
+ document.title="Propuesta VIRALFA"+(m?" - "+(h.querySelector("h1")?.textContent||"")+" - "+m.id:"");
+ const volver=()=>{document.title=titulo};addEventListener("afterprint",volver,{once:true});setTimeout(volver,60000);
+ window.print();
+};
+$("otro").onclick=()=>{location.hash="cotizar";location.reload()};cargarCatalogo();
+
 </script>
 <script>
 /* Simulación del alfajor envasado: envoltorio liso (negro, plateado, dorado) con etiqueta redonda o rectangular, o envoltorio impreso full color. */
-function vfPaquete(env, color, uid){
+function vfPaquete(env, color, uid, o){
+ o=o||{};
+ const esc=t=>String(t).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+ const marca=esc((o.marca||"Tu marca").trim().toUpperCase()).slice(0,60),gr=esc((o.gramos||55)+" g"),sab=esc(o.sabor||"DULCE DE LECHE");
+ const largo=t=>t.replace(/&\w+;/g,"x").length,tl=(txt,size,ancho,ls)=>largo(txt)*(size*.44+(ls||0))>ancho?` textLength="${ancho}" lengthAdjust="spacingAndGlyphs"`:"";
+ const fit=(max,ancho,txt)=>Math.max(14,Math.min(max,Math.round(ancho/(0.43*Math.max(1,txt.replace(/&\w+;/g,"x").length)))));
  const P={negro:["#060606","#2a2a2a","#101010","#363636","#070707"],
   plateado:["#7d8288","#eceef0","#a9aeb3","#fafbfc","#8c9196"],
   dorado:["#7a5a14","#efcd72","#ad8427","#f7e4a0","#8d6a1b"],
   aluminio:["#6e4a0c","#f9dc82","#9c6d14","#fff3c4","#c08f2a","#7a540f"]};
  const c=P[color]||P.negro, g="vf"+uid, impreso=env==="bobina", foil=color==="aluminio"&&!impreso;
  const stops=(a)=>a.map((h,i)=>`<stop offset="${(i/(a.length-1)).toFixed(2)}" stop-color="${h}"/>`).join("");
- let zz="";for(let y=44,k=0;y<=276;y+=8,k++)zz+=`${k%2?28:21},${y} `;
- let zzR="";for(let y=44,k=0;y<=276;y+=8,k++)zzR+=`${k%2?392:399},${y} `;
+ const zz="24,44 24,276 ";
+ const zzR="396,44 396,276 ";
  const cuerpo=`<path d="M52 44 L${zz}52 276 Z"/><rect x="44" y="34" width="332" height="252" rx="24"/><path d="M368 44 L${zzR}368 276 Z"/>`;
  let s=`<svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulación de alfajor envasado">
  <defs>
@@ -701,9 +910,9 @@ function vfPaquete(env, color, uid){
  if(impreso){
   s+=`<rect x="0" y="0" width="420" height="330" fill="url(#${g}st)"/>
   <circle cx="330" cy="70" r="70" fill="#7b2cff" opacity=".85"/><circle cx="92" cy="268" r="58" fill="#ff3d81" opacity=".8"/>
-  <text x="210" y="168" text-anchor="middle" font-family="'Bebas Neue',Impact,sans-serif" font-size="92" fill="#0b0b0b" stroke="#fff" stroke-width="3" paint-order="stroke" letter-spacing="2">TU MARCA</text>
-  <text x="210" y="206" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="700" font-size="15" fill="#0b0b0b" letter-spacing="3">ALFAJOR DE DULCE DE LECHE</text>
-  <text x="300" y="262" font-family="Outfit,Arial,sans-serif" font-weight="700" font-size="14" fill="#fff">55 g</text>`;
+  <text x="210" y="168" text-anchor="middle" font-family="'Bebas Neue',Impact,sans-serif" font-size="${fit(92,330,marca)}" fill="#0b0b0b" stroke="#fff" stroke-width="3" paint-order="stroke" letter-spacing="2"${tl(marca,fit(92,330,marca),330,2)}>${marca}</text>
+  <text x="210" y="206" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="700" font-size="15" fill="#0b0b0b" letter-spacing="3"${tl("ALFAJOR DE "+sab,15,320,3)}>ALFAJOR DE ${sab}</text>
+  <text x="300" y="262" font-family="Outfit,Arial,sans-serif" font-weight="700" font-size="14" fill="#fff">${gr}</text>`;
  }
  s+=`<ellipse cx="210" cy="160" rx="132" ry="114" fill="url(#${g}bu)"/>
   <ellipse cx="210" cy="160" rx="132" ry="114" fill="none" stroke="#000" stroke-opacity="${impreso?".05":".09"}" stroke-width="7"/>
@@ -712,18 +921,21 @@ function vfPaquete(env, color, uid){
  if(env==="redonda"){
   s+=`<g filter="url(#${g}ls)"><circle cx="210" cy="160" r="84" fill="#fff"/></g>
   <circle cx="210" cy="160" r="75" fill="none" stroke="#0b0b0b" stroke-width="1.6"/>
-  <text x="210" y="160" text-anchor="middle" font-family="'Bebas Neue',Impact,sans-serif" font-size="40" fill="#0b0b0b" letter-spacing=".5">TU MARCA</text>
-  <text x="210" y="181" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="600" font-size="9.5" fill="#333" letter-spacing="1.4">DULCE DE LECHE</text>
-  <text x="210" y="200" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-size="9.5" fill="#555">55 g</text>`;
+  <text x="210" y="160" text-anchor="middle" font-family="'Bebas Neue',Impact,sans-serif" font-size="${fit(40,128,marca)}" fill="#0b0b0b" letter-spacing=".5"${tl(marca,fit(40,128,marca),128,.5)}>${marca}</text>
+  <text x="210" y="181" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="600" font-size="9.5" fill="#333" letter-spacing="1.4"${tl(sab,9.5,124,1.4)}>${sab}</text>
+  <text x="210" y="200" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-size="9.5" fill="#555">${gr}</text>`;
  } else if(env==="rectangular"){
+  const ws=marca.split(/\s+/);let l1=marca,l2="";
+  if(!o.marca){l1="TU";l2="MARCA"}else if(ws.length>1){let best=1,dif=1e9;for(let k=1;k<ws.length;k++){const a=ws.slice(0,k).join(" ").length,b=ws.slice(k).join(" ").length;if(Math.abs(a-b)<dif){dif=Math.abs(a-b);best=k}}l1=ws.slice(0,best).join(" ");l2=ws.slice(best).join(" ")}
+  const fr=Math.min(fit(50,118,l1),l2?fit(50,118,l2):fit(62,118,l1));
   s+=`<g filter="url(#${g}ls)"><rect x="140" y="20" width="140" height="290" fill="#fff"/></g>
   <rect x="140" y="20" width="140" height="290" fill="url(#${g}wr)"/>
-  <text x="210" y="138" text-anchor="middle" font-family="'Bebas Neue',Impact,sans-serif" font-size="50" fill="#0b0b0b">TU</text>
-  <text x="210" y="182" text-anchor="middle" font-family="'Bebas Neue',Impact,sans-serif" font-size="50" fill="#0b0b0b">MARCA</text>
+  ${l2?`<text x="210" y="${182-fr*0.88}" text-anchor="middle" font-family="'Bebas Neue',Impact,sans-serif" font-size="${fr}" fill="#0b0b0b"${tl(l1,fr,118)}>${l1}</text>
+  <text x="210" y="182" text-anchor="middle" font-family="'Bebas Neue',Impact,sans-serif" font-size="${fr}" fill="#0b0b0b"${tl(l2,fr,118)}>${l2}</text>`:`<text x="210" y="182" text-anchor="middle" font-family="'Bebas Neue',Impact,sans-serif" font-size="${fr}" fill="#0b0b0b"${tl(l1,fr,118)}>${l1}</text>`}
   <line x1="168" y1="198" x2="252" y2="198" stroke="#0b0b0b" stroke-width="1.4"/>
   <text x="210" y="216" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="600" font-size="9.5" fill="#333" letter-spacing="1">ALFAJOR DE</text>
-  <text x="210" y="229" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="600" font-size="9.5" fill="#333" letter-spacing="1">DULCE DE LECHE</text>
-  <text x="210" y="250" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-size="9.5" fill="#555">55 g</text>`;
+  <text x="210" y="229" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="600" font-size="9.5" fill="#333" letter-spacing="1"${tl(sab,9.5,116,1)}>${sab}</text>
+  <text x="210" y="250" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-size="9.5" fill="#555">${gr}</text>`;
  }
  s+=`<rect x="-40" y="0" width="120" height="330" fill="url(#${g}gl)" transform="rotate(18 210 165) translate(150 0)" opacity=".9"/>
   <path d="M60 52 Q210 40 360 52" stroke="#fff" stroke-opacity="${color==="negro"||impreso?".18":".45"}" stroke-width="3" fill="none"/>
@@ -875,6 +1087,7 @@ function vfPaquete(env, color, uid){
    }catch{delete ahorros[k];return}}
   mostrarAhorro();
  }
+ window.vfAhorro=()=>{const p=getP(),a=ahorros[p.sabor+"|"+p.gramos];return a&&a.total>0?a:null};
  function mostrarAhorro(){
   const p=getP(),a=ahorros[p.sabor+"|"+p.gramos],ok=!!(a&&a.total>0);
   ["ahorroCard","ahorroEnv"].forEach(id=>{g(id).hidden=!ok;if(ok)g(id).textContent="Ahorrás "+enteros(a.total)+" cada "+num(a.rinde)+" alfajores"});
