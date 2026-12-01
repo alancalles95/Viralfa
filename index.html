@@ -398,7 +398,7 @@ body.hoja-lista #hoja{display:block!important}
 #hoja .h-cliente{color:#a1a198;font-size:8.5pt;margin-top:3mm}
 #hoja .h-hero{display:grid;grid-template-columns:84mm 1fr;gap:8mm;margin-top:6.5mm;align-items:center}
 #hoja .h-mock{background:#f3f3ec;border-radius:5mm;padding:4mm 5mm 3mm}
-#hoja .h-mock svg{display:block;width:100%;height:auto}
+#hoja .h-mock svg{display:block;width:100%;height:58mm;margin:0 auto}
 #hoja .h-mock figcaption{font-size:7.5pt;color:#6b6b63;text-align:center;margin-top:1mm}
 #hoja .h-eti{text-transform:uppercase;letter-spacing:.16em;font-size:8.5pt;font-weight:700}
 #hoja .h-pu{font:400 60pt/.95 "Bebas Neue",Impact,sans-serif;margin:1.5mm 0 1.5mm;letter-spacing:.01em}
@@ -506,7 +506,7 @@ body.hoja-lista #hoja{display:block!important}
    <p class="viz-nota" id="vizNota">Imagen ilustrativa.</p></div></div>
   <div>
    <div class="opciones">
-    <div class="op" data-env="redonda" role="button" tabindex="0" aria-pressed="true"><div class="ic"><i class="c"></i></div><div><h3>Etiqueta redonda · Ø 6 cm</h3><p>Envoltorio liso del color que elijas, con tu etiqueta al frente.</p><span class="tag">Listo en 15 días</span></div></div>
+    <div class="op" data-env="redonda" role="button" tabindex="0" aria-pressed="true"><div class="ic"><i class="c"></i></div><div><h3>Etiqueta redonda · Ø 5 cm</h3><p>Envoltorio liso del color que elijas, con tu etiqueta al frente.</p><span class="tag">Listo en 15 días</span></div></div>
     <div class="op" data-env="rectangular" role="button" tabindex="0" aria-pressed="false"><div class="ic"><i class="r"></i></div><div><h3>Etiqueta rectangular · 5 × 12 cm</h3><p>La etiqueta va de frente a dorso, con más lugar para tu marca y tus textos.</p><span class="tag">Listo en 15 días</span></div></div>
     <div class="op" data-env="bobina" role="button" tabindex="0" aria-pressed="false"><div class="ic"><i class="b"></i></div><div><h3>Envoltorio impreso full color</h3><p>Tu diseño impreso en todo el paquete, frente y dorso. En el primer pedido comprás la bobina, que rinde para unos 30.000 alfajores; lo que sobra queda reservado para tus próximos pedidos.</p><span class="tag">Listo en 30 días</span> <span class="tag tag-ahorro" id="ahorroEnv" hidden></span></div></div>
    </div>
@@ -538,7 +538,7 @@ body.hoja-lista #hoja{display:block!important}
     <div class="wp-nav"><button type="button" class="btn borde" data-ant>← Atrás</button><button type="button" class="btn negro" data-sig>Siguiente: el envase →</button></div></section>
 
    <section class="wp" data-paso="3" hidden><h3><span>3</span>¿Cómo va tu marca en el envoltorio?</h3><p class="wp-ayuda">Esto no cambia la forma del alfajor: es cómo se ve tu marca en el paquete.</p>
-    <div class="envChoices" aria-label="Cómo va tu marca en el envoltorio" role="radiogroup"><label><input type="radio" name="envase" value="redonda" checked><i class="paq p-circ"></i><strong>Etiqueta redonda</strong><small>Ø 6 cm, sobre envoltorio liso</small></label><label><input type="radio" name="envase" value="rectangular"><i class="paq p-rect"></i><strong>Etiqueta rectangular</strong><small>5 × 12 cm, sobre envoltorio liso</small></label><label><input type="radio" name="envase" value="bobina"><i class="paq p-full"></i><strong>Envoltorio impreso</strong><small>Tu diseño full color en todo el paquete. En el primer pedido se compra la bobina (rinde ~30.000).</small><em class="ahorro" id="ahorroCard" hidden></em></label></div>
+    <div class="envChoices" aria-label="Cómo va tu marca en el envoltorio" role="radiogroup"><label><input type="radio" name="envase" value="redonda" checked><i class="paq p-circ"></i><strong>Etiqueta redonda</strong><small>Ø 5 cm, sobre envoltorio liso</small></label><label><input type="radio" name="envase" value="rectangular"><i class="paq p-rect"></i><strong>Etiqueta rectangular</strong><small>5 × 12 cm, sobre envoltorio liso</small></label><label><input type="radio" name="envase" value="bobina"><i class="paq p-full"></i><strong>Envoltorio impreso</strong><small>Tu diseño full color en todo el paquete. En el primer pedido se compra la bobina (rinde ~30.000).</small><em class="ahorro" id="ahorroCard" hidden></em></label></div>
     <div id="grupoColor"><p class="wp-sub">Color del envoltorio liso</p><div class="cards cards-color" id="cardsColor" role="radiogroup" aria-label="Color del envoltorio"></div><div class="sel-oculto" aria-hidden="true"><select id="color" tabindex="-1"></select></div></div>
     <div class="mini"><div id="miniPaq"></div><small>Vista ilustrativa de tu envase</small></div>
     <p id="tipoEnvase" class="ayudaEnvase"></p>
@@ -656,7 +656,7 @@ body.hoja-lista #hoja{display:block!important}
 <noscript>Activá JavaScript para cotizar o escribinos por WhatsApp al 2926 468237.</noscript>
 
 <script>
-const envases={"redonda":"Etiqueta redonda Ø 6 cm","rectangular":"Etiqueta rectangular 5 × 12 cm","bobina":"Envoltorio impreso full color"};
+const envases={"redonda":"Etiqueta redonda Ø 5 cm","rectangular":"Etiqueta rectangular 5 × 12 cm","bobina":"Envoltorio impreso full color"};
 let cajas={"ninguna":"Sin caja de presentación","displayImpresa":"Display ×12 · impreso","cartonLisa":"Corrugado ×18 · liso","cartonImpresa":"Corrugado ×18 · impreso"};
 const artes={"necesito":"Primer pedido · necesito diseño","propio":"Primer pedido · envío mi diseño","reposicion":"Reposición con el mismo diseño"};
 const escalas=[500,1000,2000,3000];
@@ -764,7 +764,7 @@ function armarHoja(c,p,d){
  const conDiseno=p.arte==="necesito",marca=c.marca||"Tu marca";
  const largo=marca.length,tam=largo<=9?64:Math.max(30,Math.round(600/largo));
  const wa="https://wa.me/542926468237?text="+encodeURIComponent("Hola VIRALFA, quiero avanzar con la propuesta "+d.id+" para "+marca+" ("+num(u)+" alfajores).");
- const envTxt=bob?"Envoltorio impreso full color con tu diseño, de punta a punta":"Envoltorio "+colorTxt+" con tu etiqueta "+(p.envase==="redonda"?"redonda de Ø 6 cm":"rectangular de 5 × 12 cm")+", impresa y pegada";
+ const envTxt=bob?"Envoltorio impreso full color con tu diseño, de punta a punta":"Envoltorio "+colorTxt+" con tu etiqueta "+(p.envase==="redonda"?"redonda de Ø 5 cm":"rectangular de 5 × 12 cm")+", impresa y pegada";
  const cajaTxt=!nCajas?"":({cartonLisa:num(nCajas)+" cajas corrugadas ×18 para guardar y despachar",cartonImpresa:num(nCajas)+" cajas corrugadas ×18 impresas con tu marca",cartonCinta:num(nCajas)+" cajas corrugadas ×18 cerradas con cinta con tu marca",displayImpresa:num(nCajas)+" displays ×12 impresos con tu marca, listos para el mostrador"}[p.caja]||num(nCajas)+" × "+(cajas[p.caja]||"caja"));
  const disTxt={necesito:"Diseño profesional de tu "+(bob?"envoltorio":"etiqueta")+", incluido",propio:"Imprimimos con tu diseño: te pasamos las medidas exactas",reposicion:"Mismo diseño de tu pedido anterior"}[p.arte]||"";
  const incluye=[num(u)+" alfajores "+nombre.replace(/^alfajor /i,"")+" de "+gramos+" g",envTxt,cajaTxt,disTxt,"Listo en "+dias+" días desde que aprobás el diseño"].filter(Boolean);
@@ -797,7 +797,7 @@ function armarHoja(c,p,d){
   <p class="h-cliente">Preparada para ${e([c.nombre,c.localidad].filter(Boolean).join(" · "))}</p>
  </header>
  <div class="h-hero">
-  <figure class="h-mock">${vfPaquete(p.envase,p.color||"negro","pdf",{marca,gramos,sabor:sab})}<figcaption>Así se vería tu alfajor · simulación ilustrativa</figcaption></figure>
+  <figure class="h-mock">${vfEnvase(p.envase,p.color||"negro","pdf",{marca,gramos,sabor:sab})}<figcaption>Así se vería tu alfajor · simulación ilustrativa</figcaption></figure>
   <div class="h-precio">
    <p class="h-eti">Precio final por alfajor</p>
    <p class="h-pu">${i?e($$(unidad)):"A confirmar"}</p>
@@ -944,17 +944,45 @@ function vfPaquete(env, color, uid, o){
  </svg>`;
  return s;
 }
+
+/* Fotos reales de envases. [ancho, alto, recuadro de la etiqueta x0, y0, x1, y1] en píxeles de la foto */
+const VF_FOTOS={rectangular:{negro:[620,817,193,236,453,538],plateado:[620,792,187,230,460,542],dorado:[620,731,194,213,455,507],aluminio:[620,756,183,208,465,509]}};
+/* Envase para mostrar: la foto real si existe; si no, la simulación dibujada. Con o.marca escribe la marca del cliente en la etiqueta. */
+function vfEnvase(env, color, uid, o){
+ const f=(VF_FOTOS[env]||{})[color];
+ if(!f)return vfPaquete(env,color,uid,o);
+ o=o||{};
+ const [W,H,x0,y0,x1,y1]=f,esc=t=>String(t).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+ let s=`<svg viewBox="${-W*.08} ${-H*.03} ${W*1.16} ${H*1.11}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alfajor envasado con etiqueta ${env} sobre envoltorio ${color}">
+ <defs><filter id="vfs${uid}" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="${W*.025}"/></filter></defs>
+ <ellipse cx="${W/2}" cy="${H*1.02}" rx="${W*.44}" ry="${H*.028}" fill="#000" opacity=".5" filter="url(#vfs${uid})"/>
+ <image href="img/env/rect-${color}.webp" width="${W}" height="${H}"/>`;
+ if(o.marca){
+  const fw=x1-x0,fh=y1-y0,cx=(x0+x1)/2,m=esc(o.marca.trim().toUpperCase()).slice(0,60),ws=m.split(/\s+/);
+  let l=[m];
+  if(ws.length>1){let best=1,dif=1e9;for(let k=1;k<ws.length;k++){const a=ws.slice(0,k).join(" ").length,b=ws.slice(k).join(" ").length;if(Math.abs(a-b)<dif){dif=Math.abs(a-b);best=k}}l=[ws.slice(0,best).join(" "),ws.slice(best).join(" ")]}
+  const largo=t=>t.replace(/&\w+;/g,"x").length,max=Math.max(...l.map(largo));
+  const fs=Math.min(fh*.19,fw*.84/(.64*max)),ancho=fw*.84,tl=t=>largo(t)*fs*.64>ancho?` textLength="${ancho}" lengthAdjust="spacingAndGlyphs"`:"";
+  const sab="ALFAJOR DE "+esc(o.sabor||"DULCE DE LECHE"),fs2=Math.min(fh*.074,fw*.88/(.6*largo(sab)));
+  const yb=y0+fh*(l.length>1?.36:.47);
+  s+=`<rect x="${x0+3}" y="${y0+3}" width="${fw-6}" height="${fh-6}" fill="#f4f4f2"/>`;
+  l.forEach((t,k)=>{s+=`<text x="${cx}" y="${yb+k*fs*1.08}" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="700" font-size="${fs}" fill="#111"${tl(t)}>${t}</text>`});
+  s+=`<text x="${cx}" y="${y0+fh*.8}" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-size="${fs2}" fill="#222" letter-spacing=".5">${sab}</text>
+  <text x="${cx}" y="${y0+fh*.8+fs2*1.35}" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-size="${fs2}" fill="#222">${esc(o.gramos||70)} g</text>`;
+ }
+ return s+`</svg>`;
+}
 /* Visualizador de envases y vista previa en el cotizador */
 (function(){
  const stage=document.getElementById("vizStage"),ops=[...document.querySelectorAll(".op[data-env]")],box=document.getElementById("vizColors"),nota=document.getElementById("vizNota"),selColor=document.getElementById("color");
  let env="redonda",color="negro",cols=[];
  const armarChips=()=>{cols.forEach(b=>b.remove());cols=[...selColor.options].map(o=>{const b=document.createElement("button"),i=document.createElement("i");b.type="button";b.dataset.color=o.value;i.className="sw sw-"+o.value;b.append(i,o.text);b.addEventListener("click",()=>{color=o.value;pintar()});box.append(b);return b});if(!cols.some(b=>b.dataset.color===color))color="negro"};
- const nombres={redonda:"etiqueta redonda Ø 6 cm",rectangular:"etiqueta rectangular 5 × 12 cm"},nombreColor=()=>(selColor.querySelector('option[value="'+color+'"]')||{text:color}).text.toLowerCase();
+ const nombres={redonda:"etiqueta redonda Ø 5 cm",rectangular:"etiqueta rectangular 5 × 12 cm"},nombreColor=()=>(selColor.querySelector('option[value="'+color+'"]')||{text:color}).text.toLowerCase();
  const pintar=()=>{
   ops.forEach(o=>o.setAttribute("aria-pressed",String(o.dataset.env===env)));
   cols.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===color)));
   box.hidden=env==="bobina";
-  stage.innerHTML=env==="bobina"?'<img src="img/packaging.webp" alt="Ejemplo de alfajor con envoltorio impreso full color" width="1200" height="800">':vfPaquete(env,color,"viz");
+  stage.innerHTML=env==="bobina"?'<img src="img/packaging.webp" alt="Ejemplo de alfajor con envoltorio impreso full color" width="1200" height="800">':vfEnvase(env,color,"viz");
   nota.textContent=env==="bobina"?"Ejemplo de diseño impreso en todo el envoltorio, frente y dorso.":"Imagen ilustrativa: "+nombres[env]+" sobre envoltorio "+nombreColor()+".";
  };
  ops.forEach(o=>{const elegir=()=>{env=o.dataset.env;pintar()};o.addEventListener("click",elegir);o.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();elegir()}})});
@@ -965,7 +993,7 @@ function vfPaquete(env, color, uid, o){
  armarChips();new MutationObserver(()=>{armarChips();pintar()}).observe(selColor,{childList:true});
  pintar();
  const mini=document.getElementById("miniPaq"),form=document.getElementById("elecciones");
- const pintarMini=()=>{const e=(document.querySelector("[name=envase]:checked")||{}).value||"redonda";mini.innerHTML=vfPaquete(e,document.getElementById("color").value||"negro","mini")};
+ const pintarMini=()=>{const e=(document.querySelector("[name=envase]:checked")||{}).value||"redonda";mini.innerHTML=vfEnvase(e,document.getElementById("color").value||"negro","mini")};
  form.addEventListener("input",pintarMini);form.addEventListener("change",pintarMini);pintarMini();
 })();
 /* Cotizador paso a paso con precio por alfajor en vivo */
