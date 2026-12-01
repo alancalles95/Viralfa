@@ -1,5 +1,5 @@
-/* Medición de las guías: mismo píxel de Meta que la home. Completar VF_PIXEL_ID. */
-const VF_PIXEL_ID="";
+/* Medición de las guías: mismo píxel de Meta que la home. */
+const VF_PIXEL_ID="1649120653564869";
 (function(){
  /* Guarda de qué anuncio o sitio vino la visita, para que la cotización de la home lo registre */
  try{const q=new URLSearchParams(location.search),o={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"].forEach(k=>{if(q.get(k))o[k]=q.get(k)});
