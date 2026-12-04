@@ -9,6 +9,6 @@ const VF_PIXEL_ID="1649120653564869";
  const ev=(n,p)=>{if(window.fbq)fbq("track",n,p||{})};
  document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;
   if(a.href.indexOf("wa.me")>-1)ev("Contact",{content_name:a.dataset.wa||"whatsapp"});
-  else if(a.dataset.mp)ev("InitiateCheckout",{content_name:"pack degustacion",value:20000,currency:"ARS"});
+  else if(a.dataset.mp)ev("ViewContent",{content_name:"ir a muestras",origen:a.dataset.mp});
   else if(a.dataset.cot)ev("ViewContent",{content_name:"ir al cotizador",origen:a.dataset.cot})});
 })();

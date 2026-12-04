@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<title>Pedí tu pack degustación con envío | VIRALFA</title>
+<meta name="description" content="Cargá tus datos, mirá cuánto sale el envío por Correo Argentino y pagá el pack degustación VIRALFA todo junto con Mercado Pago.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://viralfa.com.ar/muestras/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://viralfa.com.ar/muestras/">
+<meta property="og:site_name" content="VIRALFA">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Pedí tu pack degustación VIRALFA">
+<meta property="og:description" content="Probá el alfajor antes de pedir tu lote. Cargás tus datos, ves el envío y pagás todo junto.">
+<meta property="og:image" content="https://viralfa.com.ar/img/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/guia.css?v=2">
+<link rel="stylesheet" href="/css/muestras.css?v=1">
+</head>
+<body>
+<header><div class="wrap cab">
+ <a href="/" class="logo" aria-label="VIRALFA inicio">VIRAL<span>FA</span></a>
+ <nav aria-label="Principal"><a class="btn btn-ghost" href="https://wa.me/542926468237?text=Hola%20VIRALFA%2C%20tengo%20una%20consulta%20sobre%20el%20pack%20degustaci%C3%B3n." target="_blank" rel="noopener" data-wa="muestras-header">WhatsApp</a></nav>
+</div></header>
+<main><div class="wrap narrow">
+<div class="m-hero">
+ <p class="eyebrow">Pack degustación</p>
+ <h1>Probá el alfajor antes de pedir</h1>
+ <p class="resp">Probá calidad, sabor y terminación con tus propias manos antes de decidir tu pedido. Cargá tus datos, mirá cuánto sale el envío a tu casa y pagá todo junto.</p>
+</div>
+
+<div class="m-aviso" id="inactivo" hidden>Estamos terminando de activar los pedidos online. Escribinos por <a href="https://wa.me/542926468237?text=Hola%20VIRALFA%2C%20quiero%20pedir%20el%20pack%20degustaci%C3%B3n." target="_blank" rel="noopener" data-wa="muestras-inactivo">WhatsApp</a> y lo resolvemos al toque.</div>
+
+<form id="pedido" class="pedido" novalidate autocomplete="on">
+ <section class="m-bloque" aria-labelledby="h-datos">
+  <h2 id="h-datos">Tus datos</h2>
+  <div class="m-campo"><label for="nombre">Nombre y apellido</label><input id="nombre" name="nombre" type="text" autocomplete="name" required><span class="m-err" role="alert"></span></div>
+  <div class="m-campo"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="m-err" role="alert"></span></div>
+  <div class="m-campo"><label for="tel">WhatsApp</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="2926 468237" required><span class="m-ayuda">Con característica, sin 0 ni 15.</span><span class="m-err" role="alert"></span></div>
+  <div class="m-campo"><label for="marca">Tu marca o idea <small>(opcional)</small></label><input id="marca" name="marca" type="text" autocomplete="organization" maxlength="80"><span class="m-err" role="alert"></span></div>
+ </section>
+
+ <section class="m-bloque" aria-labelledby="h-envio">
+  <h2 id="h-envio">¿A dónde lo enviamos?</h2>
+  <div class="m-campo"><label for="provincia">Provincia</label><select id="provincia" name="provincia" autocomplete="address-level1" required><option value="">Elegí tu provincia</option></select><span class="m-err" role="alert"></span></div>
+  <div class="m-fila loc">
+   <div class="m-campo"><label for="localidad">Localidad</label><input id="localidad" name="localidad" type="text" autocomplete="address-level2" required><span class="m-err" role="alert"></span></div>
+   <div class="m-campo"><label for="cp">Código postal</label><input id="cp" name="cp" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="8" placeholder="7540" required><span class="m-err" role="alert"></span></div>
+  </div>
+  <div class="m-fila calle">
+   <div class="m-campo"><label for="calle">Calle</label><input id="calle" name="calle" type="text" autocomplete="address-line1" required><span class="m-err" role="alert"></span></div>
+   <div class="m-campo"><label for="numero">Número</label><input id="numero" name="numero" type="text" inputmode="numeric" maxlength="10" required><span class="m-err" role="alert"></span></div>
+   <div class="m-campo"><label for="piso">Piso / depto</label><input id="piso" name="piso" type="text" autocomplete="address-line2" maxlength="20" placeholder="Opcional"><span class="m-err" role="alert"></span></div>
+  </div>
+  <div class="m-campo"><label for="ref">Entre calles o referencias <small>(opcional)</small></label><input id="ref" name="ref" type="text" maxlength="120"><span class="m-err" role="alert"></span></div>
+  <p class="m-nota">Enviamos por Correo Argentino a domicilio, a todo el país.</p>
+ </section>
+
+ <section class="m-bloque" aria-labelledby="h-pedido">
+  <h2 id="h-pedido">Tu pedido</h2>
+  <div aria-live="polite">
+   <div class="m-linea"><span><b>Pack degustación VIRALFA</b><small>Se descuenta de tu primer pedido.</small></span><span class="v" id="l-pack">$20.000</span></div>
+   <div class="m-linea"><span><b>Envío por Correo Argentino</b><small id="l-envio-det">Elegí tu provincia para verlo.</small></span><span class="v" id="l-envio">-</span></div>
+   <div class="m-linea total"><b>Total</b><span class="v" id="l-total">-</span></div>
+  </div>
+  <input class="m-trampa" type="text" id="sitio" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="m-aviso" id="sin-zona" hidden>Para tu provincia todavía no está activo el pedido online. Escribinos por <a href="https://wa.me/542926468237?text=Hola%20VIRALFA%2C%20quiero%20pedir%20el%20pack%20degustaci%C3%B3n." target="_blank" rel="noopener" data-wa="muestras-sin-zona">WhatsApp</a> y te lo armamos.</div>
+  <div class="m-aviso m-falla" id="falla" role="alert" hidden>No pudimos registrar tus datos. Probá de nuevo en un momento o mandanos el pedido por <a id="falla-wa" href="https://wa.me/542926468237" target="_blank" rel="noopener" data-wa="muestras-falla">WhatsApp</a>.</div>
+  <button class="btn btn-lima m-pagar" id="pagar" type="submit">Pagar con Mercado Pago</button>
+  <p class="m-nota">Pagás online con tarjeta, débito o dinero en cuenta. Apenas se acredite el pago te escribimos por WhatsApp para confirmar el envío. Usamos tus datos solo para enviarte el pedido y contactarte.</p>
+ </section>
+</form>
+</div></main>
+<footer><div class="wrap pie">
+ <div><a href="/" class="logo">VIRAL<span>FA</span></a><div style="margin-top:6px">Fábrica de marcas · Alfajores con tu marca</div></div>
+ <nav aria-label="Más"><a href="/">Inicio</a><a href="/#cotizar">Cotizador</a><a href="https://wa.me/542926468237" target="_blank" rel="noopener" data-wa="muestras-footer">WhatsApp</a></nav>
+ <div>© 2026 VIRALFA</div>
+</div></footer>
+<script src="/js/muestras.js?v=1" defer></script>
+</body>
+</html>
