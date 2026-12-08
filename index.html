@@ -226,6 +226,46 @@ h1 .l2{color:var(--lima);display:block}h1 .l3{display:block;color:transparent;-w
 .pu-consulta p{font-size:.82rem;line-height:1.45;margin:4px 0 0;color:#2c4120}
 .pu-consulta .ahorro-consulta{font-weight:700;margin-top:8px;padding-top:8px;border-top:1px dashed #b9cf8a}
 .final-nota{margin:-6px 0 16px;padding:12px 14px;border-radius:8px;background:#fff8e6;border:1px solid #efd9a0;font-size:.9rem;color:#5b4a1f}
+.duda{background:#fff;border:1px solid var(--linea);border-radius:10px;margin:0 0 16px}
+.duda-fila{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px}
+.duda-fila+.duda-fila{border-top:1px solid var(--linea)}
+.duda[hidden]{display:none}
+.duda p{margin:0;font-size:.94rem;line-height:1.4}
+.duda .btn{flex:none;white-space:nowrap;min-width:13rem;min-height:44px;padding:10px 18px;font-size:.95rem}
+@media(max-width:560px){.duda-fila{flex-direction:column;align-items:stretch}.duda .btn{width:100%;min-width:0}}
+.gana{background:#f6f8f0;border:1px solid var(--linea);border-radius:10px;margin:0 0 16px}
+.gana[hidden]{display:none}
+.gana summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:14px 44px 14px 16px;position:relative}
+.gana summary::-webkit-details-marker{display:none}
+.gana summary:after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid #4d6b00;border-bottom:2px solid #4d6b00;transform:rotate(45deg);transition:transform .2s}
+.gana[open] summary:after{transform:rotate(-135deg);margin-top:-2px}
+.gana summary b{font-size:1.05rem}
+.gana summary span{font-size:.95rem;line-height:1.35;font-weight:600;color:#3b4a1f}
+.gana summary:focus-visible{outline:3px solid #63982c;outline-offset:-3px;border-radius:10px}
+.gana-dato{margin:4px 16px 16px;padding:12px 16px 10px;background:#fff;border:1px solid var(--linea);border-left:4px solid #63982c;border-radius:8px}
+.gana-dato blockquote{margin:0;padding:0;border:0;font-weight:800;font-size:clamp(1rem,2.4vw,1.15rem);line-height:1.25;letter-spacing:-.01em}
+.gana-dato blockquote:before,.gana-dato blockquote:after{content:none}
+.gana-dato figcaption{margin:6px 0 0;font-size:.82rem;line-height:1.4;color:#5a6150}
+.gana-dato figcaption a{color:#4d6b00;text-decoration:underline;text-underline-offset:2px}
+.gana-cifras{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gana-cifras li{margin:0;padding:8px 6px;background:#f6f8f0;border-radius:8px;text-align:center}
+.gana-cifras b{display:block;font-size:clamp(1.05rem,3vw,1.35rem);letter-spacing:-.03em;line-height:1.1}
+.gana-cifras span{display:block;margin-top:3px;font-size:.76rem;line-height:1.25;color:#5a6150}
+#cotizar .gana-dato small{margin:10px 0 0;font-size:.76rem;line-height:1.4;color:#6b7262}
+@media(max-width:560px){.gana-dato{margin:0 12px 16px;padding:12px 12px 10px 14px}.gana-cifras{grid-template-columns:1fr;gap:6px}.gana-cifras li{display:flex;align-items:baseline;gap:10px;padding:8px 12px;text-align:left}.gana-cifras b{flex:none;min-width:5.1rem;font-size:1.25rem}.gana-cifras span{margin:0;font-size:.85rem}}
+.gana-campos{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;padding:0 16px}
+.gana-in{position:relative;display:block}
+.gana-in i{position:absolute;left:12px;top:5px;bottom:0;display:flex;align-items:center;font-style:normal;font-weight:700;color:#5a6150;pointer-events:none}
+#cotizar .gana-in input:not([type=checkbox]):not([type=radio]){padding-left:28px}
+#cotizar .gana-campos small{margin:6px 0 0;font-weight:400}
+.gana-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px 4px}
+.gana-col{background:#fff;border:1px solid var(--linea);border-radius:8px;padding:12px 14px}
+.gana-tit{display:block;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#4d6b00}
+#cotizar .gana-col small{margin:4px 0 0}
+.gana-col strong{display:block;font-size:clamp(1.35rem,3vw,1.7rem);letter-spacing:-.03em;margin-top:8px;line-height:1.1}
+.gana-col strong.neg{font-size:1.05rem;letter-spacing:0;color:#8a3b12}
+.gana-nota{padding:6px 16px 14px}
+@media(max-width:560px){.gana-campos,.gana-cols{grid-template-columns:1fr}}
 .detalle{margin:12px 0 4px}
 .detalle summary{cursor:pointer;font-weight:700;font-size:.9rem;color:#4d6b00}
 .ticket .total,.ticket .fin{display:none}
@@ -589,6 +629,31 @@ body.hoja-lista #hoja{display:block!important}
     <ul class="resumen" id="resumenLista"></ul>
     <div class="final"><div><span id="finalUniEtiq">Precio por alfajor</span><strong id="finalUnidad">—</strong></div><div><span id="finalTotEtiq">Total a pagar sin flete</span><strong id="finalTotal">—</strong></div></div>
     <p class="final-nota" id="finalNota" hidden></p><p class="final-nota ahorro-final" id="ahorroFinal" hidden></p>
+    <div class="duda" id="duda" hidden>
+     <div class="duda-fila"><p><b>¿El precio no te cierra?</b> Escribinos y buscamos la forma de que te convenga: cantidad, envase, cajas.</p><a class="btn borde" id="dudaWa" href="https://wa.me/542926468237" target="_blank" rel="noopener" data-wa="cotizador-duda">Escribinos por WhatsApp</a></div>
+     <div class="duda-fila"><p><b>¿Dudás de la calidad?</b> Probalo antes: pack degustación por $20.000 más el envío. Se descuenta de tu primer pedido.</p><a class="btn borde" href="/muestras/" target="_blank" rel="noopener" data-mp="muestras-cotizador">Pedir el pack con envío</a></div>
+    </div>
+    <details class="gana" id="gana" open hidden><summary><b>¿Cuánto podrías ganar?</b><span id="ganaTit">Probá con el precio al que pensás vender</span></summary>
+     <div class="gana-campos">
+      <label for="ganaPvp">¿A cuánto lo vendés al público?<span class="gana-in"><i aria-hidden="true">$</i><input type="number" id="ganaPvp" min="0" step="100" inputmode="numeric"></span><small id="ganaEj">Es un precio de ejemplo: poné el tuyo.</small></label>
+      <label for="ganaMargen">Ganancia sobre tu costo<select id="ganaMargen"><option value="20">20 %</option><option value="30">30 %</option><option value="40" selected>40 %</option><option value="50">50 %</option><option value="60">60 %</option></select><small>Lo que le sumás al costo de cada alfajor cuando se lo vendés a un comercio.</small></label>
+     </div>
+     <div class="gana-cols">
+      <div class="gana-col"><span class="gana-tit">Venta directa</span><small id="gDirDato"></small><strong id="gDirUni">—</strong><small id="gDirEtq"></small><small id="gDirTot"></small><small id="gDirRec"></small></div>
+      <div class="gana-col"><span class="gana-tit">Venta a comercios</span><small id="gComDato"></small><strong id="gComUni">—</strong><small id="gComEtq"></small><small id="gComTot"></small><small id="gComRec"></small></div>
+     </div>
+     <small class="gana-nota">Es una estimación: depende del precio al que vendas. Con IVA incluido; no cuenta flete, impuestos ni otros gastos de tu negocio.</small>
+     <figure class="gana-dato">
+      <blockquote>“En Argentina se consumen unos 12 millones de alfajores por día”</blockquote>
+      <figcaption>ADGYA (Asociación de Distribuidores de Golosinas y Afines), según <a href="https://www.iprofesional.com/negocios/462238-milagros-del-sol-lanzo-alfajores-y-agoto-200000-unidades-en-20-dias" target="_blank" rel="noopener">iProfesional</a> · agosto 2026</figcaption>
+      <ul class="gana-cifras">
+       <li><b>4.380</b><span>millones por año</span></li>
+       <li><b>365</b><span>millones por mes</span></li>
+       <li><b>85 a 100</b><span>por persona al año</span></li>
+      </ul>
+      <small>Son estimaciones del sector, no cifras oficiales. Por mes: cálculo sobre el dato anual. Por persona: desde 85 industriales (Grupo Arcor, vía LM Neuquén, julio 2026) hasta unos 100 (iProfesional, agosto 2026).</small>
+     </figure>
+    </details>
     <button type="button" class="btn btn-lima grande" id="irContacto">Recibir esta cotización →</button>
     <small class="centro" id="irContactoNota">Te la enviamos y la guardás en PDF. Sin compromiso de compra.</small>
     <a class="btn borde grande" id="waCotiza" href="https://wa.me/542926468237" target="_blank" rel="noopener" data-wa="cotizador-final" hidden>Prefiero mandarla por WhatsApp</a>
@@ -738,6 +803,8 @@ const resumen=(p,producto)=>num(p.unidades)+" alfajores · "+(producto?.nombre??
 const VF_CONSULTA="Consultar según diseño";
 /* Porcentaje de "hasta X % menos que con etiqueta". 0 = el que sale del tarifario (se calcula solo). Para fijar uno, poné el número acá (ej.: 80). */
 const VF_AHORRO_FIJO=0;
+/* Bloque "¿Cuánto podrías ganar?": precio de venta al público que aparece de ejemplo (en pesos, por alfajor) y ganancia de ejemplo sobre el costo al vender a comercios (en %: 20, 30, 40, 50 o 60). */
+const VF_PVP_EJEMPLO=2000,VF_GANANCIA_COMERCIO=40;
 const consulta=(p,r)=>p.envase==="bobina"&&(r&&r.importes?(r.importes.material||0)>0:p.arte!=="reposicion");
 function lineas(el,p,r){el.replaceChildren();const i=r.importes,cons=consulta(p,r);
  if(i){fila(el,"Costo x alfajor",pesos(i.unidad));fila(el,"Alfajores × "+num(p.unidades),pesos(i.alfajores));
@@ -1111,6 +1178,9 @@ function vfEnvase(env, color, uid, o){
     "Envase: "+envases[p.envase]+(p.color?" · envoltorio "+colores[p.color].toLowerCase():""),"Cajas: "+cajas[p.caja],"Diseño: "+artes[p.arte],"",
     "Precio por alfajor: "+uni,"Total a pagar sin flete: "+tot,"Producción estimada: "+produccion(p).dias+" días desde diseños finales aprobados.","","¿Cómo seguimos?"].join("\n"))}catch(e){ver=false}
   waCot.hidden=waCotNota.hidden=!ver;
+  /* Invitación a escribir, con la cotización armada en el mensaje. Solo cuando hay un precio a la vista. */
+  const duda=g("duda");duda.hidden=!(ver&&!cons);
+  if(!duda.hidden)g("dudaWa").href=waCot.href.replace(encodeURIComponent("¿Cómo seguimos?"),encodeURIComponent("El precio no me cierra. ¿Qué opciones tengo para que me convenga?"));
  };
  ["finalTotal","finalUnidad","descripcion"].forEach(id=>new MutationObserver(armarWaCotiza).observe(g(id),{childList:true,characterData:true,subtree:true}));
  new MutationObserver(armarWaCotiza).observe(g("ok"),{attributes:true,attributeFilter:["hidden"]});
@@ -1175,11 +1245,39 @@ function vfEnvase(env, color, uid, o){
   [["finalUnidad",fu],["finalTotal",VF_CONSULTA]].forEach(([id,v])=>{const el=g(id);el.classList.toggle("consulta",id==="finalTotal");if(el.textContent!==v){el.textContent=v;el.classList.add("cambio");setTimeout(()=>el.classList.remove("cambio"),700)}});
   g("total").classList.add("consulta");
  }
+ /* Ganancia estimada: usa el precio por alfajor que ve el cliente. Venta directa: al precio que él elija (arranca con VF_PVP_EJEMPLO). Venta a comercios: el costo más su ganancia (arranca con VF_GANANCIA_COMERCIO %). */
+ const gp={tocado:false,pvp:0,ult:null};
+ if([...g("ganaMargen").options].some(o=>o.value===String(VF_GANANCIA_COMERCIO)))g("ganaMargen").value=String(VF_GANANCIA_COMERCIO);
+ function ganancia(cu,tot,u){
+  const bloque=g("gana");gp.ult=cu>0&&tot>0&&u>0?[cu,tot,u]:null;
+  if(!gp.ult){bloque.hidden=true;return}
+  const c=cu/100,inv=tot/100,inp=g("ganaPvp");
+  /* Si alguna combinación cuesta tanto que el ejemplo no deja al menos un 20 % de ganancia, el ejemplo sube solo para no mostrar "sin ganancia". */
+  if(!gp.tocado){gp.pvp=VF_PVP_EJEMPLO>=c*1.2?VF_PVP_EJEMPLO:Math.ceil(c*1.4/500)*500;if(document.activeElement!==inp)inp.value=gp.pvp}
+  const P=gp.pvp>0?gp.pvp:0,m=Number(g("ganaMargen").value)/100,W=c*(1+m),mon=x=>enteros(Math.round(x*100));
+  const caso=(pre,r,dato,sinGanancia)=>{
+   const uni=g(pre+"Uni"),etq=g(pre+"Etq"),tt=g(pre+"Tot"),rc=g(pre+"Rec"),gan=r-c;
+   g(pre+"Dato").textContent=dato;
+   if(!(r>0)){uni.textContent="—";uni.classList.remove("neg");etq.textContent=tt.textContent=rc.textContent="";return}
+   if(gan<=0){uni.textContent="Sin ganancia";uni.classList.add("neg");etq.textContent="";tt.textContent=sinGanancia;rc.textContent="";return}
+   uni.classList.remove("neg");uni.textContent=mon(gan);etq.textContent="de ganancia por alfajor";
+   const rec=Math.min(u,Math.ceil(inv/r));
+   tt.textContent="Si vendés los "+num(u)+": ganás "+mon(gan*u)+".";
+   rc.textContent="Recuperás lo que invertís vendiendo "+num(rec)+" ("+Math.round(rec/u*100)+" % del pedido).";
+  };
+  caso("gDir",P,P>0?"Al público a "+mon(P):"","Con ese precio no cubrís lo que te cuesta cada alfajor ("+mon(c)+"). Subí el precio de venta.");
+  caso("gCom",W,"Al comercio a "+mon(W)+" (tu costo + "+Math.round(m*100)+" %)"+(P>0&&W>=P?". Ojo: queda por encima de tu precio al público.":""),"");
+  const rD=P>c?Math.min(u,Math.ceil(inv/P)):0;
+  g("ganaTit").textContent=rD>0&&rD<u?"A "+mon(P)+" cada uno, vendiendo "+num(rD)+" de tus "+num(u)+" alfajores ya recuperás lo invertido.":"Probá con el precio al que pensás vender";
+  bloque.hidden=false;
+ }
+ g("ganaPvp").addEventListener("input",e=>{e.stopPropagation();gp.tocado=true;gp.pvp=Math.max(0,Number(e.target.value)||0);g("ganaEj").textContent=gp.pvp>0?"Calculado con tu precio.":"Poné un precio para calcular.";if(gp.ult)ganancia(...gp.ult)});
+ g("ganaMargen").addEventListener("input",e=>{e.stopPropagation();if(gp.ult)ganancia(...gp.ult)});
  function panel(){
   const r=ultimo,u=Number(g("unidades").value)||0,p=getP(),lista=g("puLista"),val=g("puValor");
   const hasta=Math.max(2,Math.min(paso,5)),i=r&&r.importes;
   const cons=consulta(p,r);modoConsulta(cons);
-  if(cons&&i&&u){panelConsulta(r,p,u,hasta,i);mostrarAhorro();return}
+  if(cons&&i&&u){ganancia(0);panelConsulta(r,p,u,hasta,i);mostrarAhorro();return}
   const bobIni=!!(i&&p.envase==="bobina"&&(i.material||0)>0);
   const rinde=(r&&r.bobina&&Number(r.bobina.capacidad))||RINDE_BOBINA,restan=r&&r.bobina&&Number(r.bobina.restan);
   const parte=bobIni?Math.round(i.material*Math.min(u,rinde)/rinde):0;
@@ -1194,7 +1292,7 @@ function vfEnvase(env, color, uid, o){
   if(i&&hasta>=5)sub=i.total-(bobIni?i.material-parte:0);
   const calc=g("total").textContent==="Calculando…",inv=bobIni&&hasta>=3;
   g("puInv").hidden=!inv;g("finalNota").hidden=!bobIni;
-  if(!i||!u){val.textContent=calc?"…":"A consultar";g("puNota").textContent=calc?"Calculando…":"Te confirmamos el precio de esta combinación.";g("puSub").textContent="—";g("finalUnidad").textContent=val.textContent;g("finalTotal").textContent=g("total").textContent;mostrarAhorro();return}
+  if(!i||!u){ganancia(0);val.textContent=calc?"…":"A consultar";g("puNota").textContent=calc?"Calculando…":"Te confirmamos el precio de esta combinación.";g("puSub").textContent="—";g("finalUnidad").textContent=val.textContent;g("finalTotal").textContent=g("total").textContent;mostrarAhorro();return}
   const pu=pesos(Math.round(sub/u));
   val.textContent=pu;if(pu!==ultimoValor){val.classList.add("cambio");setTimeout(()=>val.classList.remove("cambio"),700);ultimoValor=pu}
   g("puEtiqueta").textContent=hasta>=5?"Precio final por alfajor":"Precio por alfajor";
@@ -1202,6 +1300,7 @@ function vfEnvase(env, color, uid, o){
   g("puNota").textContent=inv?("Con la bobina prorrateada en "+num(rinde)+" alfajores. "+(falta||"Todo incluido, con IVA. Sin flete.")):["","","Alfajor sin envase. Faltan envase, cajas y diseño.","Alfajor envasado con tu marca. Faltan cajas y diseño.","Alfajor envasado con cajas. Falta el diseño.","Todo incluido, con IVA. Sin flete."][hasta];
   g("puSubEtiq").textContent=(inv?"Valor de este pedido · ":"Subtotal · ")+num(u)+" alfajores";g("puSub").textContent=pesos(sub);
   if(inv){g("invEtiq").textContent="Bobina impresa · rinde "+num(rinde)+" alfajores";g("invTexto").textContent="Se paga una sola vez, en el primer pedido."+(restan>0?" Después de este pedido te quedan "+num(restan)+" envoltorios reservados a tu nombre para tus próximos pedidos.":" Los envoltorios que sobran quedan reservados a tu nombre para tus próximos pedidos.");g("invMonto").textContent=pesos(i.material);const tot=hasta>=5?i.total:sub-parte+i.material;g("invTotal").textContent=pesos(tot);g("invTotEtiq").textContent=hasta>=5?"Total a pagar en este pedido":"Total a pagar hasta acá"}
+  ganancia(Math.round((i.total-(bobIni?i.material-parte:0))/u),i.total,u);
   const fu=pesos(Math.round((i.total-(bobIni?i.material-parte:0))/u)),ft=pesos(i.total);[["finalUnidad",fu],["finalTotal",ft]].forEach(([id,v])=>{const el=g(id);if(el.textContent!==v){el.textContent=v;el.classList.add("cambio");setTimeout(()=>el.classList.remove("cambio"),700)}});
   if(bobIni)g("finalNota").textContent="El total incluye la compra inicial de la bobina impresa ("+pesos(i.material)+"), que rinde para "+num(rinde)+" alfajores. Se paga una sola vez: en tus próximos pedidos usás los envoltorios que quedan reservados a tu nombre. El precio por alfajor es con la bobina prorrateada.";
   mostrarAhorro();
